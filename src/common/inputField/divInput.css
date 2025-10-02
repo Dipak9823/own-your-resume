@@ -1,0 +1,36 @@
+.editable-input {
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  text-align: left;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0; /* ✅ Important */
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editable-input:empty:before {
+    content: attr(data-placeholder);
+    color: #999;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.editable-input:focus {
+    border-bottom: 1px solid #007bff;
+}
+
+@media (max-width: 480px) {
+  .editable-input {
+    font-size: 0.9rem;
+  }
+  .editable-input:empty:before {
+    font-size: 0.9rem;
+  }
+}
+

@@ -1,0 +1,25 @@
+.task-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.task-item {
+    padding-left: 16px;
+}
+
+.task-item::before {
+    content: "\2022"; /* Unicode for bullet symbol */
+    color: black; /* Set the color of the bullet */
+    position: absolute;
+    left: 0;
+    font-size: 20px; /* Adjust bullet size */
+    padding-top: 2px;
+}
+
+.task-input {
+    display: none;
+    margin-top: 8px;
+    width: 100%;
+    transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
+}

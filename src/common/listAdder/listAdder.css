@@ -1,0 +1,79 @@
+.listAdder {
+    width: 100%;
+    flex-grow: 1; 
+}
+
+.element-title {
+    display: flex;
+    justify-content: start;
+    font-size: 22px;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.element-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap:15px;
+}
+
+.element-item {
+    background-color: #a1a4ab; /* Gray background */
+  padding: 10px 18px;
+  border-radius: 12px;
+  position: relative;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  /* min-width: 80px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.delete-element {
+    margin-left: 12px;
+    position: absolute;
+    border: 1px solid lightgray;
+    top: -20px;
+    right: -20px;
+    background-color: white;
+    color: black;
+    cursor: pointer;
+    display: none;
+}
+
+.element-item:hover .delete-element {
+    display: block; /* Show delete button only on hover */
+}
+
+.element-add {
+    width: 50%;
+    margin-top: 10px;
+    visibility: hidden;  /* Hide without removing space */
+    opacity: 0;
+    height: 0;
+    transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+}
+
+.element-add button {
+    width: 100px;
+    border: 1px solid lightgray;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.listAdder:hover .element-add {
+    visibility: visible;  /* Show on hover */
+    opacity: 1;
+    height: auto;
+}
+
+

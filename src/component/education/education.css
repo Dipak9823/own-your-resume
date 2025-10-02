@@ -1,0 +1,44 @@
+.education {
+  width: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: start;
+}
+
+.education-detail {
+  width: 100%; /* ✅ full width inside parent */
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+.date-city {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+}
+.course {
+  font-size: 13px;
+}
+
+.course-text {
+  text-align: left;
+}
+
+.course-gpa {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  justify-items: start;
+  text-align: left;
+}
+.edit-button {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  padding-right: 12px;
+  padding-bottom: 12px;
+}

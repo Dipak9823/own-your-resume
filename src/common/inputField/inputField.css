@@ -1,0 +1,46 @@
+.input-container {
+  position: relative;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 0.6rem 0;
+  font-size: 1rem;
+  border: none;
+  border-bottom: 2px solid #007bff;
+  color: #333;
+  font-family: inherit; /* Ensures font consistency */
+  transition: border-color 0.3s ease, color 0.3s ease;
+  overflow: hidden; /* Hide scrollbars */
+  white-space: nowrap;
+}
+
+.custom-input:focus {
+  outline: none;
+  overflow: hidden; /* Hide scrollbars */
+  white-space: nowrap;
+}
+
+.custom-input::placeholder {
+  color: #999;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+.custom-input:focus::placeholder {
+  opacity: 0.5;
+}
+
+@media (max-width: 480px) {
+  .custom-input {
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+  }
+
+  .custom-input::placeholder {
+    font-size: 0.9rem;
+  }
+}
