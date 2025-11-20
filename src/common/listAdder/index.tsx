@@ -4,7 +4,7 @@ import { faMultiply } from "@fortawesome/free-solid-svg-icons";
 import DivInput from "../../common/inputField/divInput";
 import InputField from "../../common/inputField";
 import "./listAdder.css";
-import Title from "../title";
+import { Title } from "../title";
 
 interface ListAdderProps {
   title: string;

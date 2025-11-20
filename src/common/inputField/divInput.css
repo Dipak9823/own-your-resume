@@ -15,10 +15,9 @@
 }
 
 .editable-input:empty:before {
-    content: attr(data-placeholder);
-    color: #999;
-    font-family: inherit;
-    font-size: 1rem;
+  content: attr(data-placeholder);
+  color: #aaa;
+  pointer-events: none; /* allow clicks to still focus */
 }
 
 .editable-input:focus {

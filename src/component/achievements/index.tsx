@@ -2,15 +2,15 @@ import { useState } from "react";
 import AddDeleteButton from "../../common/addDeleteButton";
 import DivInput from "../../common/inputField/divInput";
 import "./achievements.css";
-import Title from "../../common/title";
+import { Title } from "../../common/title";
 
-export type achievementsDataType = {
+export type AchievementsDataType = {
   title: string;
   organisationName: string;
 };
 
 const Achievement: React.FC = () => {
-  const [achievements, setAchievements] = useState<achievementsDataType[]>([
+  const [achievements, setAchievements] = useState<AchievementsDataType[]>([
     {
       title: "",
       organisationName: "",
@@ -29,7 +29,7 @@ const Achievement: React.FC = () => {
 
   const handleOnAchievementsChange = (
     index: number,
-    key: keyof achievementsDataType,
+    key: keyof AchievementsDataType,
     value: string
   ) => {
     const updatedAchievements = [...achievements];

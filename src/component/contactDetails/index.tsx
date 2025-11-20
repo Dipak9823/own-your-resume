@@ -3,10 +3,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faMobile } from "@fortawesome/free-solid-svg-icons";
 import DivInput from "../../common/inputField/divInput";
-import './contactDetails.css'
+import "./contactDetails.css";
 
+export type ContactDetailsType = {
+  email: string;
+  linkedin: string;
+  mobileNo: string;
+};
 const ContactDetails = () => {
-  const [contactDetailData, setContactDetailData] = useState({
+  const [contactDetailData, setContactDetailData] = useState<ContactDetailsType>({
     email: "",
     linkedin: "",
     mobileNo: "",

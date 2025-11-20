@@ -1,10 +1,23 @@
 import React from "react";
-import './title.css'
+import "./title.css";
 
-const Title = ({ titleName }: { titleName: string }) => {
-  return (
-    <div className="title">{titleName}</div>
-  );
+export const Title = ({ titleName }: { titleName: string }) => {
+  return <div className="title">{titleName}</div>;
 };
 
-export default Title;
+export const TitleKey = ({
+  titleKey,
+  fontSize = "16px",
+}: {
+  titleKey: string;
+  fontSize?: string;
+}) => {
+  return (
+    <div
+      className="titleKey"
+      style={{ ["--title-font-size" as any]: fontSize }}
+    >
+      {titleKey}
+    </div>
+  );
+};

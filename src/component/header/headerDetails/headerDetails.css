@@ -5,6 +5,9 @@
 .name,
 .professional-title,
 .pitch {
+  display: flex;
+  align-items : center;
+  margin-bottom: 6px;
   width: 100%;
   max-width: 100%;
   min-width: 0;

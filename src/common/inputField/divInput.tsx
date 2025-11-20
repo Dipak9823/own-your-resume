@@ -1,68 +1,71 @@
-import React, { useRef, useState, useEffect } from "react"
-import "./divInput.css"
+import React, { useRef, useState, useEffect } from "react";
+import "./divInput.css";
 
 interface DivInputProps {
-    placeholder: string;
-    onChange: (value: string) => void;
-    onKeyPress?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
-    value: string 
-    fontSize?: string
-    fontFamily?: string
-    color?: string
-    fontWeight?: string
-    width?: string
+  placeholder: string;
+  onChange: (value: string) => void;
+  onKeyPress?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
+  value: string;
+  fontSize?: string;
+  fontFamily?: string;
+  color?: string;
+  fontWeight?: string;
+  width?: string;
 }
 
-const DivInput: React.FC<DivInputProps> = ({ 
-    placeholder, 
-    onChange,
-    onKeyPress,
-    value,
-    fontSize = '16px',
-    fontFamily = 'Arial, sans-serif',
-    color = '#333',
-    fontWeight = 'normal',
-    width = '100%',
+const DivInput: React.FC<DivInputProps> = ({
+  placeholder,
+  onChange,
+  onKeyPress,
+  value,
+  fontSize = "16px",
+  fontFamily = "Arial, sans-serif",
+  color = "#333",
+  fontWeight = "normal",
+  width = "100%",
 }) => {
-    const [placeholderInput, setPlaceholderInput] = useState('');
-    const divRef = useRef<HTMLDivElement>(null);
-    const handleInput = () => {
-        if (divRef.current) {
-          const content = divRef.current.innerText;
-          
-          onChange(content); // Update parent state with new content
-        }
-    };
+  const divRef = useRef<HTMLDivElement>(null);
+  const handleInput = () => {
+    if (divRef.current) {
+      let content = divRef.current.innerText.trim();
+  
+      if (content === "") {
+        // reset to empty so :empty CSS works
+        divRef.current.innerText = "";
+      }
+  
+      onChange(content); // notify parent
+    }
+  };
+  
+  useEffect(() => {
+    if (divRef.current && value !== divRef.current.innerText) {
+      divRef.current.innerText = value || "";
+      if (!value) {
+        divRef.current.innerText = ""; // keep really empty when cleared
+      }
+    }
+  }, [value]);
 
-    useEffect(() => {
-        if (divRef.current && value !== divRef.current.innerText) {
-          divRef.current.innerText = value || '';
-        }
+  return (
+    <div
+      ref={divRef}
+      contentEditable
+      onInput={handleInput}
+      onKeyPress={onKeyPress}
+      data-placeholder={placeholder}
+      className="editable-input"
+      style={{
+        fontSize,
+        fontFamily,
+        color,
+        fontWeight,
+        width,
+        outline: "none",
+        minHeight: "1.2em", // so it doesn't collapse when empty
+      }}
+    />
+  );
+};
 
-        if (divRef.current) {
-            const placeholderLength = placeholder.length;
-            const placeholderSize = placeholderLength * parseFloat(fontSize);
-        }
-    }, [value]);
-
-    return (
-        <div
-            ref={divRef}
-            className="editable-input"
-            contentEditable
-            onInput={handleInput}
-            onKeyPress={onKeyPress}
-            data-placeholder={placeholder} // Custom placeholder
-            style={{
-                fontSize,
-                fontFamily,
-                color,
-                fontWeight,
-                width: 'fit-content',
-                // minWidth: '120px'
-            }}
-        />
-    )
-}
-
-export default DivInput
+export default DivInput;

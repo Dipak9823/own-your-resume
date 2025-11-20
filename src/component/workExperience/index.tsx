@@ -4,9 +4,9 @@ import "./workExperience.css";
 import DivInput from "../../common/inputField/divInput";
 import AddDeleteButton from "../../common/addDeleteButton";
 import TaskManager from "../../common/taskManager";
-import Title from "../../common/title";
+import { Title } from "../../common/title";
 
-type organisationDataType = {
+export type WorkExperienceDataType = {
   organisation: string;
   position: string;
   description: string;
@@ -17,7 +17,7 @@ type organisationDataType = {
 };
 
 const WorkExperience: React.FC = () => {
-  const [workExperience, setWorkExperience] = useState<organisationDataType[]>([
+  const [workExperience, setWorkExperience] = useState<WorkExperienceDataType[]>([
     {
       organisation: "",
       position: "",
@@ -31,7 +31,7 @@ const WorkExperience: React.FC = () => {
 
   const handleOrganisationChange = (
     index: number,
-    key: keyof organisationDataType,
+    key: keyof WorkExperienceDataType,
     value: string
   ) => {
     const updatedWorkExperience = [...workExperience];
