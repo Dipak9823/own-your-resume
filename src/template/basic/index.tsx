@@ -12,19 +12,29 @@ import HeaderDetails from "../../component/header/headerDetails";
 
 import { ResumeTemplate } from "./ResumeTemplate";
 
-
 export const BasicTemplate: React.FC = () => {
+  // 👇 create the ref here
+  const liveRef = useRef<HTMLDivElement | null>(null);
+
   return (
-    <ResumeTemplate>
-      <HeaderDetails />
-      <ContactDetails />
-      <WorkExperience />
-      <Education />
-      <Skills />
-      <Projects />
-      <Achievement />
-      <Languages />
-    </ResumeTemplate>
+    <div style={{ display: "flex", gap: 20 }}>
+     
+
+      {/* Right side: Preview (pages) */}
+      <ResumeTemplate sourceRef={liveRef}>
+        {/* 🔥 Pass the SAME children, but WITHOUT ref here */}
+        <div>
+          <HeaderDetails />
+          <ContactDetails />
+          <WorkExperience />
+          <Education />
+          <Skills />
+          <Projects />
+          <Achievement />
+          <Languages />
+        </div>
+      </ResumeTemplate>
+    </div>
   );
 };
 

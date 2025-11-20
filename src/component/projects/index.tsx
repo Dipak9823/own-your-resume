@@ -3,16 +3,16 @@ import DivInput from "../../common/inputField/divInput";
 import TaskManager from "../../common/taskManager";
 import AddDeleteButton from "../../common/addDeleteButton";
 import "./projects.css";
-import Title from "../../common/title";
+import { Title } from "../../common/title";
 
-export type projectDataType = {
+export type ProjectDataType = {
   name: string;
   startEndDate: string;
   description: Array<string>;
 };
 
 const Projects = () => {
-  const [projects, setProjects] = useState<projectDataType[]>([
+  const [projects, setProjects] = useState<ProjectDataType[]>([
     {
       name: "",
       startEndDate: "",
@@ -32,7 +32,7 @@ const Projects = () => {
 
   const handleOnProjectChange = (
     index: number,
-    key: keyof projectDataType,
+    key: keyof ProjectDataType,
     value: string
   ) => {
     const updateProject = [...projects];
@@ -80,8 +80,8 @@ const Projects = () => {
               onChange={() =>
                 handleOnProjectChange(index, "name", project.name)
               }
-              fontSize="22px"
-              fontWeight="bold"
+              // fontSize="22px"
+              // fontWeight="bold"
             />
 
             <div className="start-end-date"></div>

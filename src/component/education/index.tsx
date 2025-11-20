@@ -3,9 +3,9 @@ import React, { useState } from "react";
 import DivInput from "../../common/inputField/divInput";
 import "./education.css";
 import AddDeleteButton from "../../common/addDeleteButton";
-import Title from "../../common/title";
+import { Title } from "../../common/title";
 
-export type educationDataType = {
+export type EducationDataType = {
   studyProgram: string;
   institute: string;
   startEndDate: string;
@@ -15,7 +15,7 @@ export type educationDataType = {
 };
 
 const Education: React.FC = () => {
-  const [educationData, setEducation] = useState<educationDataType[]>([
+  const [educationData, setEducation] = useState<EducationDataType[]>([
     {
       studyProgram: "",
       institute: "",
@@ -28,7 +28,7 @@ const Education: React.FC = () => {
 
   const handleEducationChange = (
     index: number,
-    field: keyof educationDataType,
+    field: keyof EducationDataType,
     value: string
   ) => {
     const updatedEducationalChange = [...educationData];
