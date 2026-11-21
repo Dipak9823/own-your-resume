@@ -1,14 +1,40 @@
 .header {
-  padding: 20px 20px 20px 20px;
+  display: grid;
+  gap: 18px;
+  padding: 8px 0;
 }
 
 .name,
 .professional-title,
 .pitch {
-  display: flex;
-  align-items : center;
-  margin-bottom: 6px;
+  display: block;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+.resume-name,
+.resume-professional-title,
+.resume-pitch {
+  margin: 0;
+}
+
+.resume-name {
+  color: #1d2926;
+  font:
+    400 34px Georgia,
+    serif;
+}
+
+.resume-professional-title {
+  color: #b46553;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.resume-pitch {
+  max-width: 620px;
+  color: #68726f;
+  font-size: 13px;
+  line-height: 1.55;
 }

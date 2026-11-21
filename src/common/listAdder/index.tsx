@@ -10,14 +10,27 @@ interface ListAdderProps {
   title: string;
   listOfElement: string[];
   handleOnChange: (skills: string[]) => void;
+  editable?: boolean;
+  addLabel?: string;
+  startIndex?: number;
+  endIndex?: number;
+  showTitle?: boolean;
 }
 
 const ListAdder: React.FC<ListAdderProps> = ({
   title,
   listOfElement,
   handleOnChange,
+  editable = false,
+  addLabel = "Add Skill",
+  startIndex = 0,
+  endIndex,
+  showTitle = true,
 }) => {
   const [element, setElement] = useState("");
+
+  const displayElements = listOfElement.slice(startIndex, endIndex);
+
   const handleAddElement = () => {
     if (element.trim()) {
       handleOnChange([...listOfElement, element]);
@@ -32,30 +45,48 @@ const ListAdder: React.FC<ListAdderProps> = ({
 
   return (
     <div className="listAdder">
-      <Title titleName={title} />
+      {!editable && showTitle && <Title titleName={title} />}
       <div className="element-list">
-        {listOfElement.map((element, index) => (
-          <div key={index} className="element-item">
-            {element}
-            <button
-              className="delete-element"
-              onClick={() => handleDeleteElement(index)}
-            >
-              <FontAwesomeIcon icon={["fab", "multiply"]} />
-            </button>
-          </div>
-        ))}
+        {!editable
+          ? displayElements.map((element, index) => (
+              <div key={startIndex + index} className="element-item">
+                <span>{element}</span>
+              </div>
+            ))
+          : listOfElement.map((element, index) => (
+              <div key={index} className="element-item">
+                <DivInput
+                  placeholder=""
+                  // label={`Enter ${title}`}
+                  value={element}
+                  hideBorder={true}
+                  onChange={(value) => {
+                    const updated = [...listOfElement];
+                    updated[index] = value;
+                    handleOnChange(updated);
+                  }}
+                />
+                <button
+                  className="delete-element"
+                  onClick={() => handleDeleteElement(index)}
+                >
+                  <FontAwesomeIcon icon={faMultiply} />
+                </button>
+              </div>
+            ))}
       </div>
-      <div className="element-add">
-        <InputField
-          placeholder={`Enter you ${title}`}
-          type={"text"}
-          name={"element"}
-          value={element}
-          onChange={(e) => setElement(e.target.value)}
-        />
-        <button onClick={handleAddElement}>Add Skill</button>
-      </div>
+      {editable && (
+        <div className="element-add">
+          <InputField
+            placeholder={`Enter your ${title}`}
+            type={"text"}
+            name={"element"}
+            value={element}
+            onChange={(e) => setElement(e.target.value)}
+          />
+          <button onClick={handleAddElement}>{addLabel}</button>
+        </div>
+      )}
     </div>
   );
 };

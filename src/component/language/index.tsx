@@ -1,22 +1,41 @@
-import React, { useState } from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMultiply } from '@fortawesome/free-solid-svg-icons';
-import InputField from "../../common/inputField";
+import React from "react";
 import ListAdder from "../../common/listAdder";
-import './language.css'
+import "./language.css";
+import { useAppDispatch, useAppSelector } from "../../store/root";
+import { setLanguages } from "../../store/language/languageSlice";
 
-const Languages = () => {
-    const [languages, setLanguages] = useState<string[]>([])
+const Languages = ({
+  editable = false,
+  startIndex = 0,
+  endIndex,
+  showTitle = true,
+}: {
+  editable?: boolean;
+  startIndex?: number;
+  endIndex?: number;
+  showTitle?: boolean;
+}) => {
+  const dispatch = useAppDispatch();
+  const languages = useAppSelector((state) => state.languages);
 
-    const addLanguages = (newLanguages: string[]) => {
-        setLanguages(newLanguages)
-    }
+  const addLanguages = (newLanguages: string[]) => {
+    dispatch(setLanguages(newLanguages));
+  };
 
-    return (
-        <div className="languages">
-            <ListAdder title="Languages" listOfElement={languages} handleOnChange={addLanguages}/>
-        </div>
-    )
-}
+  return (
+    <div className="languages">
+      <ListAdder
+        editable={editable}
+        title="Languages"
+        listOfElement={languages}
+        handleOnChange={addLanguages}
+        addLabel="Add language"
+        startIndex={startIndex}
+        endIndex={endIndex}
+        showTitle={showTitle}
+      />
+    </div>
+  );
+};
 
 export default Languages;

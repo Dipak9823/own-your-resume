@@ -1,18 +1,40 @@
-import React from "react"
-import './authInputField.css'
+import React from "react";
 
 export type AuthInputFieldProps = {
-    inputId?: string
-    inputName: string
-    inputType: string
-    inputPlaceholder: string
-    handleOnChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-}
+  inputId?: string;
+  inputName: string;
+  inputType: string;
+  inputPlaceholder: string;
+  label: string;
+  handleOnChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  autoComplete?: string;
+};
 
-export const AuthInputField: React.FC<AuthInputFieldProps> = ({ inputId, inputName, inputType, inputPlaceholder, handleOnChange }) => {
-    return (
-        <div className="input-container">
-            <input id={inputId} name={inputName} type={inputType} placeholder={inputPlaceholder} onChange={handleOnChange} />
-        </div>
-    )
-}
+export const AuthInputField: React.FC<AuthInputFieldProps> = ({
+  inputId,
+  inputName,
+  inputType,
+  inputPlaceholder,
+  label,
+  handleOnChange,
+  autoComplete,
+}) => {
+  const resolvedInputId = inputId ?? inputName;
+
+  return (
+    <div className="auth-input-container">
+      <label className="auth-field-label" htmlFor={resolvedInputId}>
+        {label}
+      </label>
+      <input
+        id={resolvedInputId}
+        name={inputName}
+        type={inputType}
+        placeholder={inputPlaceholder}
+        autoComplete={autoComplete}
+        onChange={handleOnChange}
+        required
+      />
+    </div>
+  );
+};

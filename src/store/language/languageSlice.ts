@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 type LanguagesState = string[];
 
-const initialState: LanguagesState = [];
+const initialState: LanguagesState = ["English", "Spanish"];
 
 const languagesSlice = createSlice({
   name: "languages",
@@ -14,7 +14,10 @@ const languagesSlice = createSlice({
     addLanguage(state, action: PayloadAction<string | undefined>) {
       state.push(action.payload ?? "");
     },
-    updateLanguage(state, action: PayloadAction<{ index: number; value: string }>) {
+    updateLanguage(
+      state,
+      action: PayloadAction<{ index: number; value: string }>,
+    ) {
       state[action.payload.index] = action.payload.value;
     },
     removeLanguage(state, action: PayloadAction<number>) {

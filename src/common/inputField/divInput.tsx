@@ -7,10 +7,14 @@ interface DivInputProps {
   onKeyPress?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
   value: string;
   fontSize?: string;
+  labelFontSize?: string;
   fontFamily?: string;
   color?: string;
   fontWeight?: string;
   width?: string;
+  label?: string;
+  subLabel?: string;
+  hideBorder?: boolean;
 }
 
 const DivInput: React.FC<DivInputProps> = ({
@@ -19,25 +23,29 @@ const DivInput: React.FC<DivInputProps> = ({
   onKeyPress,
   value,
   fontSize = "16px",
+  labelFontSize = "13px",
   fontFamily = "Arial, sans-serif",
   color = "#333",
   fontWeight = "normal",
   width = "100%",
+  label,
+  subLabel,
+  hideBorder = false,
 }) => {
   const divRef = useRef<HTMLDivElement>(null);
   const handleInput = () => {
     if (divRef.current) {
       let content = divRef.current.innerText.trim();
-  
+
       if (content === "") {
         // reset to empty so :empty CSS works
         divRef.current.innerText = "";
       }
-  
+
       onChange(content); // notify parent
     }
   };
-  
+
   useEffect(() => {
     if (divRef.current && value !== divRef.current.innerText) {
       divRef.current.innerText = value || "";
@@ -48,23 +56,51 @@ const DivInput: React.FC<DivInputProps> = ({
   }, [value]);
 
   return (
-    <div
-      ref={divRef}
-      contentEditable
-      onInput={handleInput}
-      onKeyPress={onKeyPress}
-      data-placeholder={placeholder}
-      className="editable-input"
-      style={{
-        fontSize,
-        fontFamily,
-        color,
-        fontWeight,
-        width,
-        outline: "none",
-        minHeight: "1.2em", // so it doesn't collapse when empty
-      }}
-    />
+    <div className="field-shell" style={{ width }}>
+      {label && (
+        <div className="field-label-wrap">
+          <label
+            className="field-label"
+            style={{
+              fontSize: labelFontSize,
+              fontWeight,
+              color,
+              fontFamily,
+            }}
+          >
+            {label}
+          </label>
+          {subLabel && (
+            <span
+              className="field-sub-label"
+              style={{
+                fontSize: "11px",
+                color: color,
+                fontFamily,
+              }}
+            >
+              ({subLabel})
+            </span>
+          )}
+        </div>
+      )}
+      <div
+        ref={divRef}
+        contentEditable
+        onInput={handleInput}
+        onKeyPress={onKeyPress}
+        data-placeholder={placeholder}
+        className={`editable-input ${hideBorder ? "no-border" : ""}`}
+        style={{
+          fontSize,
+          fontFamily,
+          color,
+          fontWeight,
+          width: "100%",
+          outline: "none",
+        }}
+      />
+    </div>
   );
 };
 

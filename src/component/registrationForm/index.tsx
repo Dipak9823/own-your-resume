@@ -1,96 +1,111 @@
-import React, { useState } from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGoogle, faFacebook } from '@fortawesome/free-brands-svg-icons';
+import React, { useState } from "react";
 import { AuthInputField } from "../../common/authInputField";
+import AuthPageFrame from "../authPageFrame";
+import AuthProviderButtons from "../authProviderButtons";
+import "./registrationForm.css";
 
-import './registrationForm.css'
-
-type registrationData = {
-    name: string
-    email: string
-    password: string
-    confirmPassword: string 
-}
+type RegistrationData = {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
 
 interface RegistrationFormProps {
-    onSubmit: (formatData: registrationData) => void
+  onSubmit: (formData: RegistrationData) => void;
 }
 
-export const RegistrationForm: React.FC<RegistrationFormProps> = ({ onSubmit }) => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        password: '',
-        confirmPassword: ''
-    })
+export const RegistrationForm: React.FC<RegistrationFormProps> = ({
+  onSubmit,
+}) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const [message, setMessage] = useState("");
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setFormData({
-          ...formData,
-          [name]: value,
-        });
-    };
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }));
+  };
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-    
-        if (formData.password !== formData.confirmPassword) {
-          alert("Passwords don't match!");
-          return;
-        }
-    
-        onSubmit(formData);
-    };
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setMessage("");
 
-    return (
-        <div className="registration-form-container">
-            <h1>Registration</h1>
-        <form onSubmit={handleSubmit}>
-            <div>
-                <AuthInputField
-                    inputId= "name"
-                    inputName= "name"
-                    inputPlaceholder= "Enter your Name"
-                    inputType= "name"
-                    handleOnChange= {handleChange}
-                />
+    if (formData.password !== formData.confirmPassword) {
+      setMessage("Those passwords do not match.");
+      return;
+    }
 
-                <AuthInputField
-                    inputId= "email"
-                    inputName= "email"
-                    inputPlaceholder= "Enter your Email"
-                    inputType= "email"
-                    handleOnChange= {handleChange}
-                />
+    onSubmit(formData);
+    setMessage("Account creation is not connected yet.");
+  };
 
-                <AuthInputField 
-                    inputId= "password"
-                    inputName= "password"
-                    inputPlaceholder= "Enter your Password"
-                    inputType= "password"
-                    handleOnChange= {handleChange}
-                />
-
-                <AuthInputField
-                    inputId= "confirmPassword"
-                    inputName= "confirmPassword"
-                    inputPlaceholder= "Confirm Your Password"
-                    inputType= "password"
-                    handleOnChange= {handleChange}
-                />
-
-                <button type="submit">Register</button>
-            </div>
+  return (
+    <AuthPageFrame mode="register">
+      <section className="auth-form-panel">
+        <div className="auth-form-heading">
+          <p className="auth-form-kicker">Start with the essentials</p>
+          <h1>Create your account.</h1>
+          <p>Set up your workspace and build a resume that feels like you.</p>
+        </div>
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <AuthInputField
+            inputId="name"
+            inputName="name"
+            inputPlaceholder="Your name"
+            inputType="text"
+            label="Full name"
+            autoComplete="name"
+            handleOnChange={handleChange}
+          />
+          <AuthInputField
+            inputId="email"
+            inputName="email"
+            inputPlaceholder="you@example.com"
+            inputType="email"
+            label="Email address"
+            autoComplete="email"
+            handleOnChange={handleChange}
+          />
+          <AuthInputField
+            inputId="password"
+            inputName="password"
+            inputPlaceholder="Create a password"
+            inputType="password"
+            label="Password"
+            autoComplete="new-password"
+            handleOnChange={handleChange}
+          />
+          <AuthInputField
+            inputId="confirmPassword"
+            inputName="confirmPassword"
+            inputPlaceholder="Enter it again"
+            inputType="password"
+            label="Confirm password"
+            autoComplete="new-password"
+            handleOnChange={handleChange}
+          />
+          {message && (
+            <p className="auth-form-message" role="alert">
+              {message}
+            </p>
+          )}
+          <button className="auth-form-submit" type="submit">
+            Create account <span aria-hidden="true">→</span>
+          </button>
         </form>
-        <div className="oauth-buttons">
-          <button className="oauth-btn google-btn">
-            <FontAwesomeIcon icon={["fab", "google"]} /> Continue with Google
-          </button>
-          <button className="oauth-btn facebook-btn">
-            <FontAwesomeIcon icon={["fab", "facebook"]} /> Continue with Facebook
-          </button>
-        </div>
-        </div>
-    )
-}
+        <AuthProviderButtons flow="register" />
+        <p className="auth-legal-note">
+          By continuing, you agree to use your workspace responsibly.
+        </p>
+      </section>
+    </AuthPageFrame>
+  );
+};

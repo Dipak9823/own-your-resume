@@ -1,0 +1,22 @@
+.delete-project-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(104, 114, 111, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  color: #6b7270;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(29, 41, 38, 0.08);
+  transition: all 0.2s ease-in-out;
+}
+
+.delete-project-btn:hover {
+  background-color: #fff1ee;
+  border-color: #d6a196;
+  color: #b46553;
+  transform: translateY(-1px);
+}

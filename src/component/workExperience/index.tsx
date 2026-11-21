@@ -1,145 +1,272 @@
-import React, { useState } from "react";
+import React from "react";
 import "./workExperience.css";
 
 import DivInput from "../../common/inputField/divInput";
-import AddDeleteButton from "../../common/addDeleteButton";
 import TaskManager from "../../common/taskManager";
 import { Title } from "../../common/title";
+import { useAppDispatch, useAppSelector } from "../../store/root";
+import {
+  addWorkExperience,
+  addWorkTask,
+  removeWorkExperience,
+  removeWorkTask,
+  updateWorkField,
+  updateWorkTask,
+} from "../../store/workExperience/workExperienceSlice";
+import DeleteButton from "../../common/deleteButton";
+import AddProjectButton from "../../common/addButton";
+import StartEndDateField, {
+  DateRangeValue,
+} from "../../common/startEndDateField";
 
 export type WorkExperienceDataType = {
   organisation: string;
   position: string;
   description: string;
-  startEndDate: string;
+  startMonth: string;
+  startYear: string;
+  endMonth: string;
+  endYear: string;
   city: string;
   country: string;
   tasks: Array<string>;
 };
 
-const WorkExperience: React.FC = () => {
-  const [workExperience, setWorkExperience] = useState<WorkExperienceDataType[]>([
-    {
-      organisation: "",
-      position: "",
-      description: "",
-      startEndDate: "",
-      city: "",
-      country: "",
-      tasks: [],
-    },
-  ]);
+type Props = {
+  editable?: boolean;
+  startIndex?: number;
+  endIndex?: number;
+  showTitle?: boolean;
+};
+
+const WorkExperience: React.FC<Props> = ({
+  editable = false,
+  startIndex = 0,
+  endIndex,
+  showTitle = true,
+}) => {
+  const dispatch = useAppDispatch();
+  const workExperience = useAppSelector((state) => state.workExperience);
+
+  console.log("workExperience is---", workExperience);
 
   const handleOrganisationChange = (
     index: number,
     key: keyof WorkExperienceDataType,
-    value: string
+    value: string,
   ) => {
-    const updatedWorkExperience = [...workExperience];
-    if (key !== "tasks") {
-      updatedWorkExperience[index][key] = value;
-    }
-    setWorkExperience(updatedWorkExperience);
+    if (key === "tasks") return;
+    dispatch(updateWorkField({ index, field: key, value }));
+  };
+
+  const handleDateRangeChange = (index: number, value: DateRangeValue) => {
+    dispatch(
+      updateWorkField({
+        index,
+        field: "startMonth",
+        value: value.startMonth,
+      }),
+    );
+    dispatch(
+      updateWorkField({
+        index,
+        field: "startYear",
+        value: value.startYear,
+      }),
+    );
+    dispatch(
+      updateWorkField({
+        index,
+        field: "endMonth",
+        value: value.endMonth,
+      }),
+    );
+    dispatch(
+      updateWorkField({
+        index,
+        field: "endYear",
+        value: value.endYear,
+      }),
+    );
   };
 
   const updateTasks = (
     index: number,
     taskIndex: number | null,
-    value: string
+    value: string,
   ) => {
-    const updatedWorkExperience = [...workExperience];
-
     if (taskIndex === null) {
       // Add new task
-      updatedWorkExperience[index].tasks = [
-        ...updatedWorkExperience[index].tasks,
-        value,
-      ];
+      const prevLen = workExperience[index]?.tasks.length ?? 0;
+      dispatch(addWorkTask(index)); // pushes empty string at prevlen
+      // set the newly added tasks value
+      dispatch(updateWorkTask({ index, taskIndex: prevLen, value }));
     } else {
       // Update existing task
-      updatedWorkExperience[index].tasks[taskIndex] = value;
+      dispatch(updateWorkTask({ index, taskIndex, value }));
     }
-
-    setWorkExperience(updatedWorkExperience);
   };
 
-  const addWorkExperience = () => {
-    const newExperience = {
-      organisation: "",
-      position: "",
-      description: "",
-      startEndDate: "",
-      city: "",
-      country: "",
-      tasks: [],
-    };
-    const updatedExperience = [...workExperience, newExperience];
-    setWorkExperience(updatedExperience);
+  const handleAddWorkExperience = () => {
+    dispatch(addWorkExperience());
   };
 
   const deleteWorkExperience = (index: number) => {
     if (workExperience.length > 1) {
-      const updateExperience = workExperience.filter((_, i) => i !== index);
-      setWorkExperience(updateExperience);
+      dispatch(removeWorkExperience(index));
     }
+  };
+
+  const handleRemoveTask = (index: number, taskIndex: number) => {
+    dispatch(removeWorkTask({ index, taskIndex }));
   };
 
   return (
     <div className="work-experience">
-      <Title titleName="Work Experience" />
-      {workExperience.map((organisationData, index) => (
-        <div className="organisation-details">
-          <div className="add-delete-button">
-            <AddDeleteButton
-              handleAdd={addWorkExperience}
-              handleDelete={() => deleteWorkExperience(index)}
-            />
-          </div>
-          <DivInput
-            placeholder="Organisation"
-            value={organisationData.organisation}
-            onChange={(value) =>
-              handleOrganisationChange(index, "organisation", value)
-            }
-            fontSize="22px"
-            fontWeight="bold"
+      {!editable && showTitle && <Title titleName="Work Experience" />}
+      <div className="add-button">
+        {editable && (
+          <AddProjectButton
+            label="Add work experience"
+            handleAdd={handleAddWorkExperience}
           />
-          <DivInput
-            placeholder="Title/Position"
-            value={organisationData.position}
-            onChange={(value) =>
-              handleOrganisationChange(index, "position", value)
-            }
-            fontSize="16px"
-            fontWeight="900"
-          />
-          <div className="start-end-date"></div>
+        )}
+      </div>
+      <div className="organisation-details-wrapper">
+        {workExperience
+          .slice(startIndex, endIndex)
+          .map((organisationData, visibleIndex) => {
+            const index = startIndex + visibleIndex;
 
-          <DivInput
-            placeholder="City"
-            value={organisationData.city}
-            onChange={(value) => handleOrganisationChange(index, "city", value)}
-            fontSize="13px"
-          />
+            return (
+              <div className="organisation-details" key={index}>
+                {editable ? (
+                  <DivInput
+                    placeholder=""
+                    label="Organisation"
+                    value={organisationData.organisation}
+                    onChange={(value) =>
+                      handleOrganisationChange(index, "organisation", value)
+                    }
+                    fontSize="18px"
+                    // fontWeight="bold"
+                  />
+                ) : (
+                  <span
+                    className="work-placeholder organisation"
+                    style={{
+                      fontSize: "30px",
+                      fontWeight: "bold",
+                      display: "block",
+                    }}
+                  >
+                    {organisationData.organisation || "Organisation"}
+                  </span>
+                )}
 
-          <DivInput
-            placeholder="Organization Description (optional)"
-            value={organisationData.description}
-            onChange={(value) =>
-              handleOrganisationChange(index, "description", value)
-            }
-          />
+                {editable ? (
+                  <DivInput
+                    placeholder=""
+                    label="Title/Position"
+                    value={organisationData.position}
+                    onChange={(value) =>
+                      handleOrganisationChange(index, "position", value)
+                    }
+                    fontSize="16px"
+                    // fontWeight="900"
+                  />
+                ) : (
+                  <span
+                    className="work-placeholder position"
+                    style={{
+                      fontSize: "16px",
+                      fontWeight: 500,
+                      display: "block",
+                    }}
+                  >
+                    {organisationData.position || "Title/Position"}
+                  </span>
+                )}
 
-          <div className="tasks">
-            <div className="task-achievement-title">Tasks/Achievement</div>
-            <TaskManager
-              tasks={organisationData.tasks}
-              handleTaskInputChange={(taskIndex, value) =>
-                updateTasks(index, taskIndex, value)
-              }
-            />
-          </div>
-        </div>
-      ))}
+                <div className="date-city">
+                  <div className="date-range-wrapper">
+                    <StartEndDateField
+                      editable={editable}
+                      allowPresent={editable}
+                      value={{
+                        startMonth: organisationData.startMonth,
+                        startYear: organisationData.startYear,
+                        endMonth: organisationData.endMonth,
+                        endYear: organisationData.endYear,
+                      }}
+                      onChange={(dateValue) =>
+                        handleDateRangeChange(index, dateValue)
+                      }
+                    />
+                  </div>
+
+                  {editable ? (
+                    <DivInput
+                      placeholder=""
+                      label="City"
+                      value={organisationData.city}
+                      onChange={(value) =>
+                        handleOrganisationChange(index, "city", value)
+                      }
+                      fontSize="16px"
+                    />
+                  ) : (
+                    <span
+                      className="work-placeholder city"
+                      style={{ fontSize: "13px", display: "block" }}
+                    >
+                      {organisationData.city || "City"}
+                    </span>
+                  )}
+                </div>
+
+                {editable ? (
+                  <DivInput
+                    placeholder=""
+                    label="Organization Description (optional)"
+                    value={organisationData.description}
+                    onChange={(value) =>
+                      handleOrganisationChange(index, "description", value)
+                    }
+                  />
+                ) : (
+                  <span
+                    className="work-placeholder description"
+                    style={{ display: "block" }}
+                  >
+                    {organisationData.description || "Organization Description"}
+                  </span>
+                )}
+
+                <div className="tasks">
+                  <div className="task-achievement-title">
+                    Tasks/Achievement
+                  </div>
+                  <TaskManager
+                    tasks={organisationData.tasks}
+                    handleTaskInputChange={(taskIndex, value) =>
+                      updateTasks(index, taskIndex, value)
+                    }
+                    editable={editable}
+                  />
+                </div>
+
+                {editable && (
+                  <div className="delete-button">
+                    <DeleteButton
+                      handleDelete={() => deleteWorkExperience(index)}
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+      </div>
     </div>
   );
 };

@@ -1,9 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 import DivInput from "../../common/inputField/divInput";
 import TaskManager from "../../common/taskManager";
-import AddDeleteButton from "../../common/addDeleteButton";
 import "./projects.css";
 import { Title } from "../../common/title";
+import AddProjectButton from "../../common/addButton";
+import DeleteProjectButton from "../../common/deleteButton";
+import { useAppDispatch, useAppSelector } from "../../store/root";
+import {
+  addProject,
+  removeProject,
+  updateProjectField,
+} from "../../store/project/projectSlice";
 
 export type ProjectDataType = {
   name: string;
@@ -11,98 +18,165 @@ export type ProjectDataType = {
   description: Array<string>;
 };
 
-const Projects = () => {
-  const [projects, setProjects] = useState<ProjectDataType[]>([
-    {
-      name: "",
-      startEndDate: "",
-      description: [],
-    },
-  ]);
+type Props = {
+  editable?: boolean;
+  startIndex?: number;
+  endIndex?: number;
+  showTitle?: boolean;
+};
 
-  const addProject = () => {
-    const newProject = {
-      name: "",
-      startEndDate: "",
-      description: [],
-    };
-    const updatedProject = [...projects, newProject];
-    setProjects(updatedProject);
+const hasPresentEndDate = (dateRange: string) =>
+  /(?:^|-\s*)present$/i.test(dateRange.trim());
+
+const getProjectStartYear = (dateRange: string) => {
+  const rangeWithoutPresent = dateRange.trim().replace(/\s*-\s*present$/i, "");
+  if (!rangeWithoutPresent || /^present$/i.test(rangeWithoutPresent)) return "";
+  return rangeWithoutPresent.split(/\s*-\s*/)[0]?.trim() ?? "";
+};
+
+const Projects: React.FC<Props> = ({
+  editable = false,
+  startIndex = 0,
+  endIndex,
+  showTitle = true,
+}) => {
+  const dispatch = useAppDispatch();
+  const projects = useAppSelector((state) => state.projects);
+
+  const addProjectEntry = () => {
+    dispatch(addProject());
   };
 
   const handleOnProjectChange = (
     index: number,
     key: keyof ProjectDataType,
-    value: string
+    value: string,
   ) => {
-    const updateProject = [...projects];
     if (key !== "description") {
-      updateProject[index][key] = value;
+      dispatch(updateProjectField({ index, field: key, value }));
     }
-    setProjects(updateProject);
   };
 
   const handleDescriptionChange = (
     index: number,
     descriptionIndex: number | null,
-    value: string
+    value: string,
   ) => {
-    const updateProject = [...projects];
-
     if (descriptionIndex === null) {
-      updateProject[index].description = [
-        ...updateProject[index].description,
-        value,
-      ];
+      dispatch(
+        updateProjectField({
+          index,
+          field: "description",
+          value: [...projects[index].description, value],
+        }),
+      );
     } else {
-      updateProject[index].description[descriptionIndex] = value;
+      const description = [...projects[index].description];
+      description[descriptionIndex] = value;
+      dispatch(
+        updateProjectField({ index, field: "description", value: description }),
+      );
     }
-
-    setProjects(updateProject);
   };
 
   const deleteProject = (index: number) => {
     if (projects.length > 1) {
-      const updatedEducation = projects.filter((_, i) => i !== index);
-      setProjects(updatedEducation);
+      dispatch(removeProject(index));
     }
   };
 
   return (
     <div className="projects">
-      <Title titleName={"Projects"} />
+      {!editable && showTitle && <Title titleName={"Projects:"} />}
+      <div className="add-button">
+        {editable && (
+          <AddProjectButton label="Add Project" handleAdd={addProjectEntry} />
+        )}
+      </div>
       <div className="projects-details">
-        {projects.map((project, index) => (
-          <div className="project-item">
-            <DivInput
-              placeholder="Project Name"
-              value={project.name}
-              onChange={() =>
-                handleOnProjectChange(index, "name", project.name)
-              }
-              // fontSize="22px"
-              // fontWeight="bold"
-            />
+        {projects.slice(startIndex, endIndex).map((project, visibleIndex) => {
+          const index = startIndex + visibleIndex;
 
-            <div className="start-end-date"></div>
+          return (
+            <div className="project-item" key={index}>
+              {editable && (
+                <div className="delete-button">
+                  <DeleteProjectButton
+                    handleDelete={() => deleteProject(index)}
+                  />
+                </div>
+              )}
+              {editable ? (
+                <DivInput
+                  placeholder=""
+                  label="Project Name"
+                  value={project.name}
+                  onChange={(value) =>
+                    handleOnProjectChange(index, "name", value)
+                  }
+                  // fontSize="22px"
+                  // fontWeight="bold"
+                />
+              ) : (
+                <span
+                  className="project-placeholder name"
+                  style={{
+                    fontSize: "22px",
+                    fontWeight: "bold",
+                    display: "block",
+                  }}
+                >
+                  {project.name || "Project Name"}
+                </span>
+              )}
 
-            <div className="project-description">
-              <div className="description-title">Description</div>
-              <TaskManager
-                tasks={project.description}
-                handleTaskInputChange={(taskIndex, value) =>
-                  handleDescriptionChange(index, taskIndex, value)
-                }
-              />
+              {editable ? (
+                <div className="project-date-editor">
+                  <DivInput
+                    placeholder="2023 - Present"
+                    label="Project years"
+                    value={project.startEndDate}
+                    onChange={(value) =>
+                      handleOnProjectChange(index, "startEndDate", value)
+                    }
+                    fontSize="11px"
+                    color="#68726f"
+                  />
+                  <label className="project-present-option">
+                    <input
+                      type="checkbox"
+                      checked={hasPresentEndDate(project.startEndDate)}
+                      onChange={(event) => {
+                        const startYear = getProjectStartYear(
+                          project.startEndDate,
+                        );
+                        const nextDate = event.target.checked
+                          ? [startYear, "Present"].filter(Boolean).join(" - ")
+                          : startYear;
+                        handleOnProjectChange(index, "startEndDate", nextDate);
+                      }}
+                    />
+                    Present
+                  </label>
+                </div>
+              ) : (
+                <div className="start-end-date">
+                  {project.startEndDate || ""}
+                </div>
+              )}
+              <div className="project-description">
+                <div className="description-title">Description</div>
+                <TaskManager
+                  tasks={project.description}
+                  handleTaskInputChange={(taskIndex, value) =>
+                    handleDescriptionChange(index, taskIndex, value)
+                  }
+                  editable={editable}
+                />
+              </div>
             </div>
-            <div className="addDelete-button">
-              <AddDeleteButton
-                handleAdd={addProject}
-                handleDelete={() => deleteProject(index)}
-              />
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

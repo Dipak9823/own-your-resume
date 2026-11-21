@@ -39,6 +39,10 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
+## OAuth setup
+
+Set `REACT_APP_AUTH_API_URL` to the base URL of an authentication server. The provider buttons redirect to `GET /oauth/{provider}/start?flow=login|register`, where provider is `google`, `linkedin`, or `facebook`. The server must handle provider app credentials, callbacks, authorization-code exchange, and returning an authenticated session. Keep provider secrets on the server, never in this React app.
+
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).

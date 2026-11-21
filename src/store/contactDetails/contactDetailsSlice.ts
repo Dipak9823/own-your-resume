@@ -2,9 +2,9 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ContactDetailsType } from "../../component/contactDetails";
 
 const initialState: ContactDetailsType = {
-  email: "",
-  linkedin: "",
-  mobileNo: "",
+  email: "alex.morgan@email.com",
+  linkedin: "linkedin.com/in/alexmorgan",
+  mobileNo: "+1 415 555 0198",
 };
 
 const contactSlice = createSlice({
@@ -14,7 +14,10 @@ const contactSlice = createSlice({
     setContact(state, action: PayloadAction<ContactDetailsType>) {
       return action.payload;
     },
-    setContactField(state, action: PayloadAction<{ field: keyof ContactDetailsType; value: string }>) {
+    setContactField(
+      state,
+      action: PayloadAction<{ field: keyof ContactDetailsType; value: string }>,
+    ) {
       state[action.payload.field] = action.payload.value;
     },
     resetContact() {
@@ -23,5 +26,6 @@ const contactSlice = createSlice({
   },
 });
 
-export const { setContact, setContactField, resetContact } = contactSlice.actions;
+export const { setContact, setContactField, resetContact } =
+  contactSlice.actions;
 export default contactSlice.reducer;

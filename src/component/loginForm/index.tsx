@@ -1,54 +1,69 @@
-import React, { useState } from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGoogle, faFacebook } from '@fortawesome/free-brands-svg-icons';
-import { AuthInputField } from "../../common/authInputField"
-
-import './loginForm.css'
+import React, { useState } from "react";
+import { AuthInputField } from "../../common/authInputField";
+import AuthPageFrame from "../authPageFrame";
+import AuthProviderButtons from "../authProviderButtons";
+import "./loginForm.css";
 
 interface LoginFormProps {
-    onSubmit: (email: string, password: string) => void;
+  onSubmit: (email: string, password: string) => void;
 }
 
 export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
-    const [email, setEmail] = useState<string>('')
-    const [password, setPassword]= useState<string>('')
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault()
-        onSubmit(email, password)
-    }
-    return (
-        <div className="login-form-container">
-            <h1>Login</h1>
-        <form onSubmit={handleSubmit}>
-            <div>
-                <AuthInputField 
-                    inputId= "email"
-                    inputName= "email"
-                    inputPlaceholder= "Enter your Email"
-                    inputType= "email"
-                    handleOnChange= {(e) => setEmail(e.target.value)}
-                />
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    onSubmit(email, password);
+    setMessage("Email sign-in is not connected yet.");
+  };
 
-                <AuthInputField 
-                    inputId= "password"
-                    inputName= "password"
-                    inputPlaceholder= "Enter your Password"
-                    inputType= "password"
-                    handleOnChange= {(e) => setPassword(e.target.value)}
-                />
-
-                <button type="submit">Login</button>
-            </div>
+  return (
+    <AuthPageFrame mode="login">
+      <section className="auth-form-panel">
+        <div className="auth-form-heading">
+          <p className="auth-form-kicker">Your workspace</p>
+          <h1>Welcome back.</h1>
+          <p>Sign in to keep shaping your resume.</p>
+        </div>
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <AuthInputField
+            inputId="email"
+            inputName="email"
+            inputPlaceholder="you@example.com"
+            inputType="email"
+            label="Email address"
+            autoComplete="email"
+            handleOnChange={(event) => setEmail(event.target.value)}
+          />
+          <AuthInputField
+            inputId="password"
+            inputName="password"
+            inputPlaceholder="Enter your password"
+            inputType="password"
+            label="Password"
+            autoComplete="current-password"
+            handleOnChange={(event) => setPassword(event.target.value)}
+          />
+          <label className="auth-remember-option">
+            <input type="checkbox" />
+            Keep me signed in
+          </label>
+          <button className="auth-form-submit" type="submit">
+            Sign in <span aria-hidden="true">→</span>
+          </button>
+          {message && (
+            <p className="auth-form-message" role="status">
+              {message}
+            </p>
+          )}
         </form>
-        <div className="oauth-buttons">
-          <button className="oauth-btn google-btn">
-            <FontAwesomeIcon icon={["fab", "google"]} /> Continue with Google
-          </button>
-          <button className="oauth-btn facebook-btn">
-            <FontAwesomeIcon icon={["fab", "facebook"]} /> Continue with Facebook
-          </button>
-        </div>
-        </div>
-    )
-}
+        <AuthProviderButtons flow="login" />
+        <p className="auth-legal-note">
+          Your resume workspace is private to you.
+        </p>
+      </section>
+    </AuthPageFrame>
+  );
+};

@@ -1,27 +1,34 @@
-import React, { useState } from "react";
+import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faMobile } from "@fortawesome/free-solid-svg-icons";
 import DivInput from "../../common/inputField/divInput";
 import "./contactDetails.css";
+import { useAppDispatch, useAppSelector } from "../../store/root";
+import { setContactField } from "../../store/contactDetails/contactDetailsSlice";
 
 export type ContactDetailsType = {
   email: string;
   linkedin: string;
   mobileNo: string;
 };
-const ContactDetails = () => {
-  const [contactDetailData, setContactDetailData] = useState<ContactDetailsType>({
-    email: "",
-    linkedin: "",
-    mobileNo: "",
-  });
+const ContactDetails = ({
+  editable = true,
+  showLabels = false,
+}: {
+  editable?: boolean;
+  showLabels?: boolean;
+}) => {
+  const dispatch = useAppDispatch();
+  const contactDetailData = useAppSelector((state) => state.contactDetails);
 
   const contactDetailsChange = (field: string, value: string) => {
-    setContactDetailData({
-      ...contactDetailData,
-      [field]: value,
-    });
+    dispatch(
+      setContactField({
+        field: field as keyof ContactDetailsType,
+        value,
+      }),
+    );
   };
 
   return (
@@ -33,32 +40,56 @@ const ContactDetails = () => {
           title="Email"
           className="icon"
         />
+        {showLabels && <span className="contact-field-label">Email</span>}
         <div className="div-input-wrapper">
-          <DivInput
-            onChange={(value) => contactDetailsChange("email", value)}
-            value={contactDetailData.email}
-            placeholder="Enter Your Email"
-          />
+          {editable ? (
+            <DivInput
+              onChange={(value) => contactDetailsChange("email", value)}
+              value={contactDetailData.email}
+              placeholder=""
+              label="Enter Your Email"
+            />
+          ) : (
+            <span className="resume-contact-value">
+              {contactDetailData.email}
+            </span>
+          )}
         </div>
       </div>
       <div className="contact-item">
         <FontAwesomeIcon icon={faLinkedin} title="linkedin" className="icon" />
+        {showLabels && <span className="contact-field-label">LinkedIn</span>}
         <div className="div-input-wrapper">
-          <DivInput
-            onChange={(value) => contactDetailsChange("", value)}
-            value={contactDetailData.linkedin}
-            placeholder="Enter your linked profile url"
-          />
+          {editable ? (
+            <DivInput
+              onChange={(value) => contactDetailsChange("linkedin", value)}
+              value={contactDetailData.linkedin}
+              placeholder=""
+              label="Enter your linked profile url"
+            />
+          ) : (
+            <span className="resume-contact-value">
+              {contactDetailData.linkedin}
+            </span>
+          )}
         </div>
       </div>
       <div className="contact-item">
         <FontAwesomeIcon icon={faMobile} title="mobile" className="icon" />
+        {showLabels && <span className="contact-field-label">Phone</span>}
         <div className="div-input-wrapper">
-          <DivInput
-            onChange={(value) => contactDetailsChange("phoneNo", value)}
-            value={contactDetailData.mobileNo}
-            placeholder="Enter Your Phone No."
-          />
+          {editable ? (
+            <DivInput
+              onChange={(value) => contactDetailsChange("mobileNo", value)}
+              value={contactDetailData.mobileNo}
+              placeholder=""
+              label="Enter Your Phone No."
+            />
+          ) : (
+            <span className="resume-contact-value">
+              {contactDetailData.mobileNo}
+            </span>
+          )}
         </div>
       </div>
     </div>

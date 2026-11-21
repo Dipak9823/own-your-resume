@@ -11,21 +11,20 @@ export default function SectionsSidebar({
   onSelect: (s: string) => void;
 }) {
   return (
-    <nav style={{ width: 200, borderRight: "1px solid #ddd", padding: 10 }}>
+    <nav className="section-nav" aria-label="Resume sections">
       {sections.map((s) => (
-        <div key={s} style={{ marginBottom: 8 }}>
+        <div className="section-nav-item" key={s}>
           <button
+            className={
+              active === s
+                ? "section-nav-button is-active"
+                : "section-nav-button"
+            }
             onClick={() => onSelect(s)}
-            style={{
-              width: "100%",
-              textAlign: "left",
-              padding: "6px 10px",
-              border: active === s ? "1px solid #333" : "1px solid #ccc",
-              background: active === s ? "#f7f7f7" : "#fff",
-              borderRadius: 4,
-            }}
           >
-            {s}
+            <span className="section-dot" />
+            <span>{s}</span>
+            {active === s && <span className="section-arrow">→</span>}
           </button>
         </div>
       ))}

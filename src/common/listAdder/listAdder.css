@@ -1,26 +1,28 @@
 .listAdder {
-    width: 100%;
-    flex-grow: 1; 
+  width: 100%;
+  flex-grow: 1;
+  margin-bottom: 40px;
 }
 
 .element-title {
-    display: flex;
-    justify-content: start;
-    font-size: 22px;
-    font-weight: bold;
-    padding-bottom: 10px;
+  display: flex;
+  justify-content: start;
+  font-size: 22px;
+  font-weight: bold;
+  padding-bottom: 10px;
 }
 
 .element-list {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap:15px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
 }
 
 .element-item {
-    background-color: #a1a4ab; /* Gray background */
-  padding: 10px 18px;
+  background-color: #a1a4ab; /* Gray background */
+  padding: 2px 10px;
   border-radius: 12px;
   position: relative;
   color: white;
@@ -35,45 +37,43 @@
 }
 
 .delete-element {
-    margin-left: 12px;
-    position: absolute;
-    border: 1px solid lightgray;
-    top: -20px;
-    right: -20px;
-    background-color: white;
-    color: black;
-    cursor: pointer;
-    display: none;
+  margin-left: 12px;
+  position: absolute;
+  border: 1px solid lightgray;
+  top: -20px;
+  right: -20px;
+  background-color: white;
+  color: black;
+  cursor: pointer;
+  display: none;
 }
 
 .element-item:hover .delete-element {
-    display: block; /* Show delete button only on hover */
+  display: block; /* Show delete button only on hover */
 }
 
 .element-add {
-    width: 50%;
-    margin-top: 10px;
-    visibility: hidden;  /* Hide without removing space */
-    opacity: 0;
-    height: 0;
-    transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    gap: 10px;
+  width: 50%;
+  margin-top: 10px;
+  /* visibility: hidden; */
+
+  height: 0;
+
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
 }
 
 .element-add button {
-    width: 100px;
-    border: 1px solid lightgray;
-    cursor: pointer;
-    border-radius: 4px;
+  width: 100px;
+  border: 1px solid lightgray;
+  cursor: pointer;
+  border-radius: 4px;
 }
 
-.listAdder:hover .element-add {
-    visibility: visible;  /* Show on hover */
-    opacity: 1;
-    height: auto;
-}
-
-
+/* .listAdder:hover .element-add {
+  visibility: visible;
+  opacity: 1;
+  height: auto;
+} */

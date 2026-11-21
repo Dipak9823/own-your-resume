@@ -4,7 +4,10 @@ import { AchievementsDataType } from "../../component/achievements";
 type AchievementsState = AchievementsDataType[];
 
 const initialState: AchievementsState = [
-  { title: "", organisationName: "" },
+  {
+    title: "Engineering Excellence Award",
+    organisationName: "Northstar Labs, 2024",
+  },
 ];
 
 const achievementsSlice = createSlice({
@@ -22,14 +25,18 @@ const achievementsSlice = createSlice({
     },
     updateAchievementField(
       state,
-      action: PayloadAction<{ index: number; field: keyof AchievementsDataType; value: string }>
+      action: PayloadAction<{
+        index: number;
+        field: keyof AchievementsDataType;
+        value: string;
+      }>,
     ) {
       const { index, field, value } = action.payload;
       state[index][field] = value;
     },
     resetAchievements() {
       return initialState;
-    }
+    },
   },
 });
 

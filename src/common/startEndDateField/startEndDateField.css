@@ -1,0 +1,91 @@
+.date-range-field {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.date-range-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date-range-heading {
+  display: flex;
+  min-height: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.date-range-label {
+  color: #68726f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: "DM Mono", monospace;
+  text-align: left;
+}
+
+.date-range-present {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #68726f;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.date-range-present input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #b46553;
+}
+
+.date-range-display {
+  min-height: 0;
+  margin: 0;
+  color: #68726f;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.date-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.date-range-inputs input {
+  width: 86px;
+  min-height: 38px;
+  padding: 0.55rem 0.15rem;
+  border: 0;
+  border-bottom: 1px solid #b9c0ba;
+  border-radius: 0;
+  background: transparent;
+  color: #1d2926;
+  font-size: 13px;
+  font-family: "Manrope", sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.date-range-inputs input:focus {
+  border-bottom-color: #b46553;
+  box-shadow: none;
+}
+
+.date-range-inputs input::placeholder {
+  color: #9aa29d;
+}
+
+.date-range-separator {
+  color: #68726f;
+  font-size: 15px;
+  line-height: 1;
+}

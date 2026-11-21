@@ -1,0 +1,594 @@
+.resume-template-profile-focus {
+  --profile-rail: #303c50;
+  --profile-accent: #b46553;
+  --profile-ink: #2f3c50;
+  --profile-muted: #667080;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar {
+  display: block;
+  position: relative;
+  color: var(--profile-ink);
+  font-family: "Manrope", sans-serif;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  background: var(--profile-rail);
+  content: "";
+  z-index: 0;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .resume-paper-header {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  min-height: 190px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.resume-template-profile-focus .profile-focus-avatar {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  margin: 30px 0 20px;
+  z-index: 2;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  box-sizing: border-box;
+  place-items: center;
+  border: 5px solid rgba(247, 248, 250, 0.9);
+  border-radius: 50%;
+  background: #a9b0b8;
+  color: #303c50;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .header {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: 0;
+  margin-left: 0;
+  padding: 34px 48px 18px;
+  text-align: left;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .resume-name {
+  color: var(--profile-ink);
+  font-size: 34px;
+  letter-spacing: 0.04em;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-professional-title {
+  color: var(--profile-accent);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .resume-pitch {
+  color: var(--profile-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-details {
+  position: relative;
+  grid-column: 1;
+  grid-row: 2;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 24px 8px;
+  background: transparent;
+  color: #f7f8fa;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-item,
+.resume-template-profile-focus .resume-paper-sidebar .resume-contact-value {
+  color: #f7f8fa;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-item {
+  font-size: 11px;
+  line-height: 1.45;
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-field-label {
+  display: block;
+  margin-bottom: 0;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-details {
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-details::before {
+  content: "Contact";
+  display: block;
+  margin-bottom: 0;
+  color: #f7f8fa;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .contact-item
+  .field-label {
+  color: #fff;
+  font-weight: 700;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation) {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 0;
+  padding: 0 48px 56px 0;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > * {
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation) {
+  position: relative;
+  z-index: 1;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .skills {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0 24px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .education {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 0 24px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .languages {
+  grid-column: 1;
+  grid-row: 3;
+  padding: 0 24px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .work-experience {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0 48px 56px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .work-experience {
+  position: relative;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .work-experience::before {
+  position: absolute;
+  background: #9da5ae;
+  content: "";
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .resume-sidebar-column,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .resume-main-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .resume-sidebar-column {
+  grid-column: 1;
+  padding: 0 24px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .resume-main-column {
+  grid-column: 2;
+  margin-top: -185px;
+  padding: 0 48px 56px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .resume-sidebar-column
+  > *,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .resume-main-column
+  > * {
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .date-city {
+  gap: 8px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .date-city .city {
+  margin-left: 0 !important;
+  text-align: left;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education-detail {
+  margin-bottom: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .course-gpa {
+  display: block;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .grade-input {
+  margin-top: 3px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education-list {
+  gap: 8px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education-detail > * + * {
+  margin-top: 4px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .institute {
+  font-size: 13px !important;
+  line-height: 1.15;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .program {
+  font-size: 10px !important;
+  line-height: 1.2;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .course,
+.resume-template-profile-focus .resume-paper-sidebar .education .grade {
+  font-size: 9px !important;
+  line-height: 1.2;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .date-city {
+  display: block;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .education
+  .date-range-display,
+.resume-template-profile-focus .resume-paper-sidebar .education .city {
+  display: inline;
+  font-size: 9px !important;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .projects,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
+  > .achievements {
+  grid-column: 2;
+  padding: 0 48px 56px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .title {
+  color: var(--profile-ink);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .work-experience .title {
+  font-size: 18px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .skills .title,
+.resume-template-profile-focus .resume-paper-sidebar .education .title,
+.resume-template-profile-focus .resume-paper-sidebar .languages .title {
+  color: #f7f8fa;
+  border-bottom-color: rgba(247, 248, 250, 0.7);
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .skills .title,
+.resume-template-profile-focus .resume-paper-sidebar .languages .title {
+  margin-bottom: 4px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .skills .element-list,
+.resume-template-profile-focus .resume-paper-sidebar .languages .element-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .skills .element-item,
+.resume-template-profile-focus .resume-paper-sidebar .languages .element-item {
+  display: inline-flex;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid rgba(247, 248, 250, 0.32);
+  border-radius: 4px;
+  background: rgba(247, 248, 250, 0.12);
+  box-shadow: none;
+  color: #f7f8fa;
+  font-size: 10px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education,
+.resume-template-profile-focus .resume-paper-sidebar .languages {
+  color: #f7f8fa;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .education
+  .edu-placeholder,
+.resume-template-profile-focus .resume-paper-sidebar .languages .element-item,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .education
+  .date-range-display,
+.resume-template-profile-focus .resume-paper-sidebar .education .city {
+  color: #f7f8fa;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .education .course-text,
+.resume-template-profile-focus .resume-paper-sidebar .education .grade-text {
+  color: #d5dbe3;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .institute {
+  font-size: 16px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .organisation {
+  font-size: 16px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .position,
+.resume-template-profile-focus .resume-paper-sidebar .program,
+.resume-template-profile-focus .resume-paper-sidebar .date-range-display,
+.resume-template-profile-focus .resume-paper-sidebar .city {
+  font-size: 11px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .description,
+.resume-template-profile-focus .resume-paper-sidebar .task-content,
+.resume-template-profile-focus .resume-paper-sidebar .course,
+.resume-template-profile-focus .resume-paper-sidebar .grade {
+  font-size: 10px !important;
+  line-height: 1.35;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .task-achievement-title,
+.resume-template-profile-focus .resume-paper-sidebar .description-title {
+  font-size: 18px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .work-experience
+  .task-achievement-title {
+  font-size: 14px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .projects > .title {
+  font-size: 18px;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .achievements > .title {
+  font-size: 18px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .achievement-placeholder.title {
+  font-size: 16px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .project-placeholder.name {
+  font-size: 16px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .project-item > * + * {
+  margin-top: 0;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .projects .start-end-date {
+  color: #68726f;
+  font-size: 11px !important;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .projects
+  .description-title,
+.resume-template-profile-focus .resume-paper-sidebar .projects {
+  font-size: 14px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .projects .task-content,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .work-experience
+  .task-content {
+  font-size: 12px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .contact-details {
+  background: var(--profile-rail);
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content::before {
+  display: none;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 0;
+  padding: 28px 0 56px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .resume-sidebar-column,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .resume-main-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .resume-sidebar-column {
+  grid-column: 1;
+  padding: 0 24px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .resume-main-column {
+  grid-column: 2;
+  padding: 0 48px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .resume-sidebar-column
+  > *,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .resume-main-column
+  > * {
+  width: 100%;
+  padding: 0 0 28px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .work-experience,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .projects,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .achievements {
+  width: 100%;
+  padding: 0 0 28px;
+}
+
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .skills,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .education,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .languages {
+  width: 100%;
+  padding: 0 0 28px;
+}

@@ -1,16 +1,25 @@
-import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMultiply } from "@fortawesome/free-solid-svg-icons";
-import DivInput from "../../common/inputField/divInput";
-import InputField from "../../common/inputField";
+import React from "react";
 import "./skills.css";
 import ListAdder from "../../common/listAdder";
+import { useAppDispatch, useAppSelector } from "../../store/root";
+import { setSkills } from "../../store/skills/skillsSlice";
 
-const Skills = () => {
-  const [skills, setSkills] = useState<string[]>([]);
+const Skills = ({
+  editable = false,
+  startIndex = 0,
+  endIndex,
+  showTitle = true,
+}: {
+  editable?: boolean;
+  startIndex?: number;
+  endIndex?: number;
+  showTitle?: boolean;
+}) => {
+  const dispatch = useAppDispatch();
+  const skills = useAppSelector((state) => state.skills);
 
   const addSkills = (newSkill: string[]) => {
-    setSkills(newSkill);
+    dispatch(setSkills(newSkill));
   };
 
   return (
@@ -19,6 +28,11 @@ const Skills = () => {
         title="Skills"
         handleOnChange={addSkills}
         listOfElement={skills}
+        editable={editable}
+        addLabel="Add skill"
+        startIndex={startIndex}
+        endIndex={endIndex}
+        showTitle={showTitle}
       />
     </div>
   );

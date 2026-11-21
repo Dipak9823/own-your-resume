@@ -2,54 +2,66 @@ import React, { useState } from "react";
 import DivInput from "../../../common/inputField/divInput";
 import "./headerDetails.css";
 import { TitleKey } from "../../../common/title";
+import { useAppDispatch, useAppSelector } from "../../../store/root";
+import { setHeaderField } from "../../../store/header/headerSlice";
 
 export type HeaderType = {
-  name: string,
-  professionalTitle: string,
-  pitch: string,
-}
+  name: string;
+  professionalTitle: string;
+  pitch: string;
+};
 
-const HeaderDetails = () => {
-  const [headerData, setHeaderData] = useState<HeaderType>({
-    name: "",
-    professionalTitle: "",
-    pitch: "",
-  });
+const HeaderDetails = ({ editable = true }: { editable?: boolean }) => {
+  const dispatch = useAppDispatch();
+  const headerData = useAppSelector((state) => state.header);
 
-  const handleHeaderChange = (field: string, value: string) => {
-    setHeaderData({
-      ...headerData,
-      [field]: value,
-    });
+  console.log("header data", headerData);
+
+  const handleHeaderChange = (field: keyof HeaderType, value: string) => {
+    dispatch(setHeaderField({ field, value }));
   };
+
   return (
     <div className="header">
       <div className="name">
-      <TitleKey titleKey="Name: "/>
-        <DivInput
-          onChange={(value) => handleHeaderChange("name", value)}
-          placeholder="Enter Your Name"
-          value={headerData.name}
-          fontSize="16px"
-        />
+        {editable ? (
+          <DivInput
+            onChange={(value) => handleHeaderChange("name", value)}
+            placeholder=""
+            label="Name"
+            value={headerData.name}
+            fontSize="16px"
+          />
+        ) : (
+          <h1 className="resume-name">{headerData.name}</h1>
+        )}
       </div>
       <div className="professional-title">
-        <TitleKey titleKey="Professional: "/>
-        <DivInput
-          onChange={(value) => handleHeaderChange("professionalTitle", value)}
-          value={headerData.professionalTitle}
-          placeholder="Professional Title"
-          fontWeight="lighter"
-          // fontSize="14px"
-        />
+        {editable ? (
+          <DivInput
+            onChange={(value) => handleHeaderChange("professionalTitle", value)}
+            value={headerData.professionalTitle}
+            placeholder=""
+            label="Professional Title"
+            fontWeight="lighter"
+          />
+        ) : (
+          <p className="resume-professional-title">
+            {headerData.professionalTitle}
+          </p>
+        )}
       </div>
       <div className="pitch">
-      <TitleKey titleKey="Summary: "/>
-        <DivInput
-          onChange={(value) => handleHeaderChange("pitch", value)}
-          value={headerData.pitch}
-          placeholder="Short and Engadging pitch about yourself"
-        />
+        {editable ? (
+          <DivInput
+            onChange={(value) => handleHeaderChange("pitch", value)}
+            value={headerData.pitch}
+            placeholder=""
+            label="Pitch"
+          />
+        ) : (
+          <p className="resume-pitch">{headerData.pitch}</p>
+        )}
       </div>
     </div>
   );

@@ -1,17 +1,26 @@
 .editable-input {
-  padding: 0.5rem 0;
-  font-size: 1rem;
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 13px;
+  border: 1px solid #d8d8d0;
+  border-radius: 0;
+  color: #1d2926;
+  background: #fffdf9;
+  font-size: 0.9rem;
   outline: none;
   white-space: pre-wrap;
   overflow-wrap: break-word;
   text-align: left;
   width: 100%;
   max-width: 100%;
-  min-width: 0; /* ✅ Important */
+  min-width: auto;
   box-sizing: border-box;
   word-break: break-word;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .editable-input:empty:before {
@@ -20,8 +29,22 @@
   pointer-events: none; /* allow clicks to still focus */
 }
 
+.editable-input:hover {
+  cursor: text;
+}
+
 .editable-input:focus {
-    border-bottom: 1px solid #007bff;
+  border-color: #b46553;
+  box-shadow: 0 0 0 3px rgba(180, 101, 83, 0.12);
+  outline: none;
+}
+
+.editable-input.no-border {
+  border-bottom: none;
+}
+
+.editable-input.no-border:focus {
+  border-bottom: none;
 }
 
 @media (max-width: 480px) {
@@ -32,4 +55,3 @@
     font-size: 0.9rem;
   }
 }
-

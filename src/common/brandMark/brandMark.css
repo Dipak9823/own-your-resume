@@ -1,0 +1,25 @@
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #fff9f0;
+  background: #ec745d;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.brand-mark-link {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.brand-mark-link:focus-visible {
+  outline: 2px solid #d6604f;
+  outline-offset: 3px;
+}

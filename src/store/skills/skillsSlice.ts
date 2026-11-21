@@ -2,7 +2,13 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 type SkillsState = string[];
 
-const initialState: SkillsState = [];
+const initialState: SkillsState = [
+  "React",
+  "TypeScript",
+  "JavaScript",
+  "Node.js",
+  "CSS Architecture",
+];
 
 const skillsSlice = createSlice({
   name: "skills",
@@ -14,7 +20,10 @@ const skillsSlice = createSlice({
     addSkill(state, action: PayloadAction<string | undefined>) {
       state.push(action.payload ?? "");
     },
-    updateSkill(state, action: PayloadAction<{ index: number; value: string }>) {
+    updateSkill(
+      state,
+      action: PayloadAction<{ index: number; value: string }>,
+    ) {
       const { index, value } = action.payload;
       if (state[index] !== undefined) state[index] = value;
     },
@@ -27,5 +36,6 @@ const skillsSlice = createSlice({
   },
 });
 
-export const { setSkills, addSkill, updateSkill, removeSkill, resetSkills } = skillsSlice.actions;
+export const { setSkills, addSkill, updateSkill, removeSkill, resetSkills } =
+  skillsSlice.actions;
 export default skillsSlice.reducer;

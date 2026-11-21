@@ -1,14 +1,416 @@
-.editor {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 20px;
-    width: 100%;
+.editor-page {
+  min-height: 100vh;
+  color: #1d2926;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(180, 101, 83, 0.08),
+      transparent 32%
+    ),
+    linear-gradient(160deg, #f6f3ee 0%, #f2efe8 100%);
+  font-family: "Manrope", sans-serif;
 }
 
-.menu {
-    width: 400px;
-    padding-top: 50px;
-    border-radius: 30px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 4vw;
+  border-bottom: 1px solid #e0dad0;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.editor-toolbar-leading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button,
+.preview-button,
+.form-navigation button {
+  border: 0;
+  padding: 10px 0;
+  color: #1d2926;
+  background: transparent;
+  cursor: pointer;
+  font:
+    600 12px "Manrope",
+    sans-serif;
+}
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+.back-button:hover {
+  background: rgba(29, 41, 38, 0.04);
+}
+.back-button span {
+  margin-right: 0;
+  font-size: 17px;
+}
+.editor-context {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+.editor-context strong {
+  font:
+    600 14px Georgia,
+    serif;
+  text-transform: capitalize;
+}
+.editor-kicker {
+  color: #b46553;
+  font:
+    10px "DM Mono",
+    monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.saved-status {
+  color: #68726f;
+  font:
+    10px "DM Mono",
+    monospace;
+}
+.saved-status span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #79a878;
+  box-shadow: 0 0 0 4px rgba(121, 168, 120, 0.2);
+}
+.preview-button {
+  padding: 11px 18px;
+  border-radius: 12px;
+  color: #fff9f0;
+  background: linear-gradient(135deg, #1d2926 0%, #2b3936 100%);
+  box-shadow: 0 10px 18px rgba(29, 41, 38, 0.18);
+}
+.editor-body {
+  display: flex;
+  min-height: calc(100vh - 73px);
+}
+.editor-sidebar {
+  width: 290px;
+  flex: 0 0 290px;
+  padding: 42px 28px;
+  box-sizing: border-box;
+  border-right: 1px solid #e0dad0;
+  background: rgba(236, 232, 223, 0.9);
+}
+.sidebar-intro {
+  margin-bottom: 32px;
+}
+.sidebar-intro h1 {
+  margin: 10px 0 8px;
+  font:
+    400 27px Georgia,
+    serif;
+  letter-spacing: -0.5px;
+}
+.sidebar-intro p {
+  margin: 0;
+  color: #68726f;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.section-nav {
+  display: grid;
+  gap: 8px;
+}
+.section-nav-item {
+  margin: 0;
+}
+.section-nav-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #68726f;
+  background: transparent;
+  cursor: pointer;
+  font:
+    600 12px "Manrope",
+    sans-serif;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.section-nav-button:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+.section-nav-button.is-active {
+  border-color: #e4d7cf;
+  color: #1d2926;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 18px rgba(29, 41, 38, 0.04);
+}
+.section-dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #a4ada7;
+  border-radius: 50%;
+}
+.is-active .section-dot {
+  border-color: #b46553;
+  background: #b46553;
+  box-shadow: 0 0 0 4px rgba(180, 101, 83, 0.12);
+}
+.section-arrow {
+  margin-left: auto;
+  color: #b46553;
+  font-size: 16px;
+}
+.editor-main {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 900px;
+  min-width: 0;
+  padding: 44px 40px 70px;
+  box-sizing: border-box;
+}
+.form-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.form-heading h2 {
+  margin: 6px 0 0;
+  font:
+    400 34px Georgia,
+    serif;
+}
+.section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  color: #d9b6a8;
+  font:
+    500 27px "DM Mono",
+    monospace;
+}
+.section-form-panel {
+  padding: 26px 24px 24px;
+  border: 1px solid #e3ddd4;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 34px rgba(29, 41, 38, 0.04);
+}
+.section-form-panel h3 {
+  margin: 0 0 22px;
+  color: #1d2926;
+  font:
+    400 22px Georgia,
+    serif;
+}
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 12px;
+}
+.form-navigation button {
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.form-navigation button:disabled {
+  color: #aeb5b0;
+  cursor: not-allowed;
+}
+.form-navigation .next-section {
+  padding: 12px 18px;
+  color: #fff9f0;
+  background: linear-gradient(135deg, #1d2926 0%, #2d3c39 100%);
+  box-shadow: 0 10px 18px rgba(29, 41, 38, 0.16);
+}
+.next-section span {
+  margin-left: 14px;
+  font-size: 16px;
+}
+
+/* Shared section treatment for the form components. */
+.section-form-panel .work-experience,
+.section-form-panel .education,
+.section-form-panel .projects,
+.section-form-panel .skills,
+.section-form-panel .achievements,
+.section-form-panel .languages {
+  gap: 14px;
+}
+.section-form-panel .organisation-details,
+.section-form-panel .project-item {
+  padding: 18px;
+  border: 1px solid #e0ded6;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fbfaf6;
+}
+.section-form-panel .organisation-details {
+  gap: 12px;
+}
+.section-form-panel .organisation-details-wrapper,
+.section-form-panel .projects-details,
+.section-form-panel .achievement-details {
+  gap: 14px;
+}
+.section-form-panel .add-button {
+  margin-bottom: 4px;
+}
+.section-form-panel .skill-list {
+  gap: 8px;
+}
+.section-form-panel .skill-item {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid #d8d8d0;
+  border-radius: 0;
+  color: #1d2926;
+  background: #f0eee7;
+  box-shadow: none;
+  font-size: 12px;
+}
+.section-form-panel .skill-add {
+  padding-top: 6px;
+}
+.section-form-panel .skill-add button,
+.section-form-panel .add-button button {
+  min-height: 34px;
+  border: 1px solid #b46553;
+  border-radius: 0;
+  color: #b46553;
+  background: transparent;
+  cursor: pointer;
+  font:
+    600 11px "Manrope",
+    sans-serif;
+}
+.section-form-panel .task-achievement-title,
+.section-form-panel .description-title,
+.section-form-panel .achievement-title,
+.section-form-panel .projects-title,
+.section-form-panel .skills-title {
+  color: #68726f;
+  font:
+    600 11px "DM Mono",
+    monospace;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.section-form-panel .delete-button {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+.section-form-panel .date-city,
+.section-form-panel .course-gpa {
+  gap: 12px;
+}
+.section-form-panel .organisation-details .date-city {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.section-form-panel .organisation-details .date-range-wrapper {
+  width: 100%;
+  min-width: 0;
+}
+.section-form-panel .organisation-details .date-range-field {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.section-form-panel .organisation-details .date-range-block,
+.section-form-panel .organisation-details .date-range-inputs {
+  min-width: 0;
+}
+.section-form-panel .organisation-details .date-range-inputs {
+  gap: 4px;
+}
+.section-form-panel .organisation-details .date-range-inputs input {
+  width: 0;
+  min-width: 0;
+  flex: 1 1 0;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+.section-form-panel .organisation-details .date-city > .field-shell {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+}
+.section-form-panel .education-detail {
+  padding: 14px;
+  border: 1px solid #e0ded6;
+  background: #fbfaf6;
+}
+.section-form-panel .languages {
+  padding-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .editor-toolbar {
+    padding: 0 18px;
+  }
+  .editor-toolbar-leading {
+    gap: 4px;
+  }
+  .editor-toolbar .back-button {
+    padding: 10px;
+    font-size: 0;
+  }
+  .editor-toolbar .back-button span {
+    font-size: 17px;
+  }
+  .editor-context {
+    display: none;
+  }
+  .editor-body {
+    display: block;
+  }
+  .editor-sidebar {
+    width: 100%;
+    padding: 20px 18px 12px;
+    border-right: 0;
+    border-bottom: 1px solid #d8d8d0;
+  }
+  .sidebar-intro {
+    display: none;
+  }
+  .section-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+  }
+  .section-nav-button {
+    width: max-content;
+    white-space: nowrap;
+  }
+  .section-arrow {
+    display: none;
+  }
+  .editor-main {
+    width: 100%;
+    padding: 30px 18px 50px;
+  }
 }

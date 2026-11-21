@@ -1,0 +1,9 @@
+.resume-template-ats {
+  --template-accent: #111;
+  --template-surface: #fff;
+}
+
+.resume-template-ats .resume-paper-ats {
+  color: var(--template-accent);
+  background: var(--template-surface);
+}
