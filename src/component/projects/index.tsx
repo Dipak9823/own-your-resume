@@ -13,6 +13,7 @@ import {
 } from "../../store/project/projectSlice";
 
 export type ProjectDataType = {
+  id: string;
   name: string;
   startEndDate: string;
   description: Array<string>;

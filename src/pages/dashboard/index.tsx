@@ -1,8 +1,10 @@
 import React from "react";
 import BrandMark from "../../common/brandMark";
+import AccountMenu from "../../component/accountMenu";
+import { ResumeSummary, Template as ApiTemplate, User } from "../../api/client";
 import "./dashboard.css";
 
-type Template = {
+type DashboardTemplate = {
   id: string;
   name: string;
   description: string;
@@ -12,37 +14,28 @@ type Template = {
 
 type DashboardProps = {
   selectedTemplate: string;
+  templates: ApiTemplate[];
+  resumes: ResumeSummary[];
+  user: User | null;
+  isLoading: boolean;
+  error: string | null;
+  showResumesOnly?: boolean;
   onSelectTemplate: (templateId: string) => void;
   onStartEditing: () => void;
-  onNavigate: (route: "/login" | "/registration") => void;
+  onOpenResume: (resume: ResumeSummary) => void;
+  onDuplicateResume: (resume: ResumeSummary) => void;
+  onDeleteResume: (resume: ResumeSummary) => void;
+  onLogout: () => void;
+  onNavigate: (
+    route: "/" | "/login" | "/registration" | "/profile" | "/resumes",
+  ) => void;
 };
 
-const templates: Template[] = [
-  {
-    id: "ats",
-    name: "ATS Basic",
-    description:
-      "A clean, simple format designed to pass applicant tracking systems.",
-    accent: "charcoal",
-    layout: "ats",
-  },
-  {
-    id: "sidebar",
-    name: "Profile Focus",
-    description:
-      "A left profile rail with your photo and details beside your experience.",
-    accent: "blue",
-    layout: "sidebar",
-  },
-  {
-    id: "modern",
-    name: "Modern Classic",
-    description:
-      "A polished resume with a strong header and balanced content blocks.",
-    accent: "green",
-    layout: "modern",
-  },
-];
+const templateLayout = (slug: string): DashboardTemplate["layout"] =>
+  slug === "sidebar" ? "sidebar" : slug === "modern" ? "modern" : "ats";
+
+const templateAccent = (slug: string) =>
+  slug === "sidebar" ? "blue" : slug === "modern" ? "green" : "charcoal";
 
 function AtsPreview() {
   return (
@@ -423,7 +416,7 @@ function ModernPreview() {
 function TemplatePreview({
   layout,
   accent,
-}: Pick<Template, "layout" | "accent">) {
+}: Pick<DashboardTemplate, "layout" | "accent">) {
   return (
     <div
       className={`template-preview preview-layout-${layout} accent-${accent}`}
@@ -449,9 +442,19 @@ function TemplatePreview({
 
 export default function Dashboard({
   selectedTemplate,
+  templates,
+  resumes,
+  user,
+  isLoading,
+  error,
   onSelectTemplate,
   onStartEditing,
+  onOpenResume,
+  onDuplicateResume,
+  onDeleteResume,
+  onLogout,
   onNavigate,
+  showResumesOnly = false,
 }: DashboardProps) {
   return (
     <main className="dashboard-shell">
@@ -460,68 +463,145 @@ export default function Dashboard({
           <BrandMark />
           <span>resume studio</span>
         </a>
-        <div className="header-status">
-          <span className="status-dot" />
-          Your workspace is ready
-        </div>
-        <nav className="dashboard-nav" aria-label="Account navigation">
-          <button type="button" onClick={() => onNavigate("/login")}>
-            Log in
-          </button>
-          <button type="button" onClick={() => onNavigate("/registration")}>
-            Create account
-          </button>
-        </nav>
+        {user ? (
+          <div className="dashboard-account-actions">
+            {showResumesOnly && (
+              <button
+                className="dashboard-templates-button"
+                type="button"
+                onClick={() => onNavigate("/")}
+              >
+                Templates
+              </button>
+            )}
+            <AccountMenu user={user} onNavigate={onNavigate} onLogout={onLogout} />
+          </div>
+        ) : (
+          <>
+            <div className="header-status">
+              <span className="status-dot" />
+              Your workspace is ready
+            </div>
+            <nav className="dashboard-nav" aria-label="Account navigation">
+              <button type="button" onClick={() => onNavigate("/login")}>
+                Log in
+              </button>
+              <button type="button" onClick={() => onNavigate("/registration")}>
+                Create account
+              </button>
+            </nav>
+          </>
+        )}
       </header>
-      <section className="dashboard-intro">
-        <p className="eyebrow">Start with the shape of your story</p>
-        <h1>Choose a template that feels like you.</h1>
-        <p className="intro-copy">
-          Pick a visual direction now. You can change your content and come back
-          to this choice anytime.
-        </p>
-      </section>
-      <section className="template-grid" aria-label="Resume templates">
-        {templates.map((template) => {
-          const isSelected = selectedTemplate === template.id;
-          return (
-            <button
-              className={`template-card ${isSelected ? "is-selected" : ""}`}
-              key={template.id}
-              type="button"
-              onClick={() => onSelectTemplate(template.id)}
-              aria-pressed={isSelected}
-            >
-              <div className="preview-wrap">
-                <TemplatePreview
-                  layout={template.layout}
-                  accent={template.accent}
-                />
-                <span className="selection-indicator">
-                  {isSelected ? "Selected" : "Select"}
-                </span>
-              </div>
-              <div className="template-card-footer">
-                <div>
-                  <h2>{template.name}</h2>
-                  <p>{template.description}</p>
-                </div>
-                <span className="arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </div>
-            </button>
-          );
-        })}
-      </section>
-      <footer className="dashboard-footer">
-        <p>
-          <strong>3 templates</strong> · Built for clear, memorable applications
-        </p>
-        <button className="start-button" type="button" onClick={onStartEditing}>
-          Continue to editor <span aria-hidden="true">→</span>
-        </button>
-      </footer>
+      {error && <p className="dashboard-error" role="alert">{error}</p>}
+      {!showResumesOnly && (
+        <>
+          <section className="dashboard-intro">
+            <p className="eyebrow">Start with the shape of your story</p>
+            <h1>Choose a template that feels like you.</h1>
+            <p className="intro-copy">
+              Pick a visual direction now. You can change your content and come back
+              to this choice anytime.
+            </p>
+          </section>
+          <section className="template-grid" aria-label="Resume templates">
+            {templates.map((apiTemplate) => {
+              const template: DashboardTemplate = {
+                id: apiTemplate.slug,
+                name: apiTemplate.name,
+                description: apiTemplate.description,
+                accent: templateAccent(apiTemplate.slug),
+                layout: templateLayout(apiTemplate.slug),
+              };
+              const isSelected = selectedTemplate === template.id;
+              return (
+                <button
+                  className={`template-card ${isSelected ? "is-selected" : ""}`}
+                  key={template.id}
+                  type="button"
+                  onClick={() => onSelectTemplate(template.id)}
+                  aria-pressed={isSelected}
+                >
+                  <div className="preview-wrap">
+                    <TemplatePreview
+                      layout={template.layout}
+                      accent={template.accent}
+                    />
+                    <span className="selection-indicator">
+                      {isSelected ? "Selected" : "Select"}
+                    </span>
+                  </div>
+                  <div className="template-card-footer">
+                    <div>
+                      <h2>{template.name}</h2>
+                      <p>{template.description}</p>
+                    </div>
+                    <span className="arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </section>
+        </>
+      )}
+      {showResumesOnly && (
+        <section className="resume-library" aria-labelledby="resume-library-title">
+          <div className="resume-library-heading">
+            <div>
+              <p className="eyebrow">Your library</p>
+              <h2 id="resume-library-title">All resumes</h2>
+            </div>
+            <span>{user ? `${resumes.length} saved` : "Sign in to sync your work"}</span>
+          </div>
+          {isLoading ? (
+            <p>Loading your resumes...</p>
+          ) : resumes.length === 0 ? (
+            <p className="resume-library-empty">
+              {user
+                ? "Your saved resumes will appear here."
+                : "Create an account or sign in to save your resume to the database."}
+            </p>
+          ) : (
+            <div className="resume-list">
+              {resumes.map((resume) => (
+                <article className="resume-list-item" key={resume.id}>
+                  <button
+                    type="button"
+                    className="resume-open-button"
+                    onClick={() => onOpenResume(resume)}
+                  >
+                    <strong>{resume.title}</strong>
+                    <span>
+                      {resume.template?.name ?? "Resume"} · Updated{" "}
+                      {new Date(resume.updatedAt).toLocaleDateString()}
+                    </span>
+                  </button>
+                  <div className="resume-item-actions">
+                    <button type="button" onClick={() => onDuplicateResume(resume)}>
+                      Duplicate
+                    </button>
+                    <button type="button" onClick={() => onDeleteResume(resume)}>
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+      {!showResumesOnly && (
+        <footer className="dashboard-footer">
+          <p>
+            <strong>{templates.length} templates</strong> · Built for clear, memorable applications
+          </p>
+          <button className="start-button" type="button" onClick={onStartEditing} disabled={templates.length === 0}>
+            Continue to editor <span aria-hidden="true">→</span>
+          </button>
+        </footer>
+      )}
     </main>
   );
 }

@@ -16,6 +16,7 @@ import {
 } from "../../store/education/educationSlice";
 
 export type EducationDataType = {
+  id: string;
   studyProgram: string;
   institute: string;
   startMonth: string;

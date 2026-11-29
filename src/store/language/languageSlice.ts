@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 type LanguagesState = string[];
 
-const initialState: LanguagesState = ["English", "Spanish"];
+const initialState: LanguagesState = [];
 
 const languagesSlice = createSlice({
   name: "languages",

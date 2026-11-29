@@ -7,18 +7,24 @@ import "./addDeleteButton.css"
 interface AddDeleteProps {
     handleAdd: () => void
     handleDelete: () => void
+    showDelete?: boolean
 }
 
-const AddDeleteButton: React.FC<AddDeleteProps> = ({ handleAdd, handleDelete}) => {
+const AddDeleteButton: React.FC<AddDeleteProps> = ({
+    handleAdd,
+    handleDelete,
+    showDelete = true,
+}) => {
     return (
         <div className="edit-button">
-            <button className="add-education-btn" onClick={handleAdd}>
+            <button type="button" aria-label="Add item" className="add-education-btn" onClick={handleAdd}>
                 <FontAwesomeIcon icon={faPlus} color="gray" title="Add" /> 
             </button>
-    
-            <button className="delete-education-btn" onClick={handleDelete}>
-                <FontAwesomeIcon icon={faMinus} color="gray" title="Remove" />
-            </button>
+            {showDelete && (
+                <button type="button" aria-label="Remove item" className="delete-education-btn" onClick={handleDelete}>
+                    <FontAwesomeIcon icon={faMinus} color="gray" title="Remove" />
+                </button>
+            )}
         </div>
     )
 }

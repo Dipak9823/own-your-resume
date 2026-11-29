@@ -1,57 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { WorkExperienceDataType } from "../../component/workExperience";
+import { createEntryId } from "../createEntryId";
 
 type WorkExperienceState = WorkExperienceDataType[];
 
-const initialState: WorkExperienceState = [
-  {
-    organisation: "Northstar Labs",
-    position: "Senior Frontend Engineer",
-    description: "Led the frontend platform for a growing B2B product suite.",
-    startMonth: "March",
-    startYear: "2022",
-    endMonth: "Present",
-    endYear: "",
-    city: "San Francisco, CA",
-    country: "USA",
-    tasks: [
-      "Built reusable React and TypeScript systems used across four products.",
-      "Improved application performance by 38% through focused profiling and code splitting.",
-    ],
-  },
-  {
-    organisation: "Apex Digital",
-    position: "Frontend Developer",
-    description:
-      "Delivered polished customer-facing experiences for SaaS and fintech products.",
-    startMonth: "June",
-    startYear: "2019",
-    endMonth: "February",
-    endYear: "2022",
-    city: "Austin, TX",
-    country: "USA",
-    tasks: [
-      "Collaborated with product and design teams to ship responsive UI features for enterprise dashboards.",
-      "Introduced component-driven patterns that reduced UI regression issues and accelerated releases.",
-    ],
-  },
-  {
-    organisation: "BrightPath Studio",
-    position: "UI Developer",
-    description:
-      "Created digital experiences for startups and marketing teams across multiple industries.",
-    startMonth: "January",
-    startYear: "2017",
-    endMonth: "May",
-    endYear: "2019",
-    city: "Seattle, WA",
-    country: "USA",
-    tasks: [
-      "Developed landing pages, conversion flows, and internal tools using modern JavaScript frameworks.",
-      "Worked closely with stakeholders to turn design concepts into production-ready interfaces.",
-    ],
-  },
-];
+const initialState: WorkExperienceState = [];
 
 const workSlice = createSlice({
   name: "workExperience",
@@ -62,6 +15,7 @@ const workSlice = createSlice({
     },
     addWorkExperience(state) {
       state.push({
+        id: createEntryId(),
         organisation: "",
         position: "",
         description: "",

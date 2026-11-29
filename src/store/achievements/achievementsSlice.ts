@@ -1,14 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AchievementsDataType } from "../../component/achievements";
+import { createEntryId } from "../createEntryId";
 
 type AchievementsState = AchievementsDataType[];
 
-const initialState: AchievementsState = [
-  {
-    title: "Engineering Excellence Award",
-    organisationName: "Northstar Labs, 2024",
-  },
-];
+const initialState: AchievementsState = [];
 
 const achievementsSlice = createSlice({
   name: "achievements",
@@ -18,7 +14,7 @@ const achievementsSlice = createSlice({
       return action.payload;
     },
     addAchievement(state) {
-      state.push({ title: "", organisationName: "" });
+      state.push({ id: createEntryId(), title: "", organisationName: "" });
     },
     removeAchievement(state, action: PayloadAction<number>) {
       state.splice(action.payload, 1);

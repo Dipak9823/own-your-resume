@@ -5,18 +5,26 @@ import AuthProviderButtons from "../authProviderButtons";
 import "./loginForm.css";
 
 interface LoginFormProps {
-  onSubmit: (email: string, password: string) => void;
+  onSubmit: (email: string, password: string) => Promise<void> | void;
 }
 
 export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    onSubmit(email, password);
-    setMessage("Email sign-in is not connected yet.");
+    setMessage("");
+    setIsSubmitting(true);
+    try {
+      await onSubmit(email, password);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to sign in.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -50,8 +58,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
             <input type="checkbox" />
             Keep me signed in
           </label>
-          <button className="auth-form-submit" type="submit">
-            Sign in <span aria-hidden="true">→</span>
+          <button className="auth-form-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Signing in..." : "Sign in"} <span aria-hidden="true">→</span>
           </button>
           {message && (
             <p className="auth-form-message" role="status">

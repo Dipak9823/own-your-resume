@@ -1,0 +1,118 @@
+.account-menu {
+  position: relative;
+  z-index: 20;
+  margin-left: auto;
+  font-family: "Manrope", sans-serif;
+}
+
+.account-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 220px;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid rgba(29, 41, 38, 0.12);
+  border-radius: 999px;
+  color: #1d2926;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.account-menu-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.account-menu-trigger:hover,
+.account-menu[open] .account-menu-trigger {
+  border-color: rgba(29, 41, 38, 0.3);
+}
+
+.account-menu-avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  object-fit: cover;
+  color: #fff9f0;
+  background: #1d2926;
+  font-size: 11px;
+}
+
+.account-menu-trigger-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu-chevron {
+  color: #68726f;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.account-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  width: 240px;
+  padding: 8px;
+  border: 1px solid #e0dad0;
+  border-radius: 14px;
+  background: #fffdf9;
+  box-shadow: 0 16px 38px rgba(29, 41, 38, 0.16);
+}
+
+.account-menu-panel button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: #1d2926;
+  background: transparent;
+  cursor: pointer;
+  font: 500 12px "Manrope", sans-serif;
+  text-align: left;
+}
+
+.account-menu-panel button:hover {
+  background: #f4f1ea;
+}
+
+.account-menu-panel .account-menu-user strong {
+  font-size: 13px;
+}
+
+.account-menu-user span {
+  color: #68726f;
+  font-size: 11px;
+}
+
+.account-menu-divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: #e9e5dd;
+}
+
+.account-menu-panel .account-menu-logout {
+  color: #a63e32;
+}
+
+@media (max-width: 600px) {
+  .account-menu-trigger-name {
+    display: none;
+  }
+
+  .account-menu-trigger {
+    gap: 5px;
+    padding-right: 7px;
+  }
+}

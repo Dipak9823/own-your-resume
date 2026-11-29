@@ -2,9 +2,9 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ContactDetailsType } from "../../component/contactDetails";
 
 const initialState: ContactDetailsType = {
-  email: "alex.morgan@email.com",
-  linkedin: "linkedin.com/in/alexmorgan",
-  mobileNo: "+1 415 555 0198",
+  email: "",
+  linkedin: "",
+  mobileNo: "",
 };
 
 const contactSlice = createSlice({

@@ -83,6 +83,23 @@ const getSectionDefinitions = (template: string): SectionDefinition[] => {
     ];
   }
 
+  if (template === "modern") {
+    const definitions = new Map(
+      defaultSectionDefinitions.map((definition) => [
+        definition.key,
+        definition,
+      ]),
+    );
+    return [
+      definitions.get("education")!,
+      definitions.get("workExperience")!,
+      definitions.get("skills")!,
+      definitions.get("achievements")!,
+      definitions.get("projects")!,
+      definitions.get("languages")!,
+    ];
+  }
+
   return defaultSectionDefinitions;
 };
 
@@ -93,6 +110,13 @@ const getOuterHeight = (element: HTMLElement) => {
     parseFloat(styles.marginTop) +
     parseFloat(styles.marginBottom)
   );
+};
+
+const getContinuationContentPadding = (content: HTMLElement) => {
+  content.classList.add("resume-paper-continuation");
+  const padding = parseFloat(window.getComputedStyle(content).paddingTop);
+  content.classList.remove("resume-paper-continuation");
+  return padding;
 };
 
 const getSectionItems = (
@@ -233,19 +257,6 @@ const buildPageSlices = (
     return buildSidebarPageSlices(measurementRoot);
   }
 
-  if (selectedTemplate === "modern") {
-    return [
-      [
-        { key: "skills", startIndex: 0, endIndex: 999, showTitle: true },
-        { key: "workExperience", startIndex: 0, endIndex: 999, showTitle: true },
-        { key: "education", startIndex: 0, endIndex: 999, showTitle: true },
-        { key: "projects", startIndex: 0, endIndex: 999, showTitle: true },
-        { key: "achievements", startIndex: 0, endIndex: 999, showTitle: true },
-        { key: "languages", startIndex: 0, endIndex: 999, showTitle: true },
-      ],
-    ];
-  }
-
   const measurementPaper = measurementRoot.querySelector(
     ".resume-paper",
   ) as HTMLElement;
@@ -256,15 +267,40 @@ const buildPageSlices = (
   const paperStyles = window.getComputedStyle(measurementPaper);
   const verticalPadding =
     parseFloat(paperStyles.paddingTop) + parseFloat(paperStyles.paddingBottom);
-  const contentGap = 15;
+  const contentGap = selectedTemplate === "modern" ? 12 : 15;
+  const measurementContent = measurementPaper.querySelector(
+    ".resume-paper-content",
+  ) as HTMLElement;
+  const firstPageContentPadding =
+    selectedTemplate === "modern"
+      ? parseFloat(window.getComputedStyle(measurementContent).paddingTop)
+      : 0;
+  const continuationContentPadding =
+    selectedTemplate === "modern"
+      ? getContinuationContentPadding(measurementContent)
+      : 0;
+  const aboutSection =
+    selectedTemplate === "modern"
+      ? (measurementContent.querySelector(".modern-about") as HTMLElement | null)
+      : null;
   const pages: ResumePage[] = [];
   let currentPage: ResumePage = [];
-  let remainingHeight = pageHeight - verticalPadding - getOuterHeight(header);
+  let currentPageHasContent = Boolean(aboutSection);
+  let remainingHeight =
+    pageHeight -
+    verticalPadding -
+    getOuterHeight(header) -
+    firstPageContentPadding -
+    (aboutSection ? getOuterHeight(aboutSection) + contentGap : 0);
 
   const startNewPage = () => {
-    if (currentPage.length > 0) pages.push(currentPage);
+    if (currentPage.length > 0 || currentPageHasContent) {
+      pages.push(currentPage);
+    }
     currentPage = [];
-    remainingHeight = pageHeight - verticalPadding;
+    currentPageHasContent = false;
+    remainingHeight =
+      pageHeight - verticalPadding - continuationContentPadding;
   };
 
   getSectionDefinitions(selectedTemplate).forEach(
@@ -286,7 +322,7 @@ const buildPageSlices = (
         const firstItemHeight = getOuterHeight(items[itemIndex]);
 
         if (
-          currentPage.length > 0 &&
+          currentPageHasContent &&
           sectionGap + titleHeight + firstItemHeight > remainingHeight
         ) {
           startNewPage();
@@ -320,6 +356,7 @@ const buildPageSlices = (
           endIndex: itemIndex,
           showTitle: !isContinuation,
         });
+        currentPageHasContent = true;
         remainingHeight -= consumedHeight;
 
         if (itemIndex < items.length) startNewPage();
@@ -327,7 +364,9 @@ const buildPageSlices = (
     },
   );
 
-  if (currentPage.length > 0) pages.push(currentPage);
+  if (currentPage.length > 0 || currentPageHasContent) {
+    pages.push(currentPage);
+  }
   return pages;
 };
 
@@ -408,6 +447,12 @@ export const BasicTemplate: React.FC<BasicTemplateProps> = ({
             />
           </div>
           <div className="resume-paper-content">
+            {selectedTemplate === "modern" && header.pitch && (
+              <section className="modern-about">
+                <div className="title">About Me</div>
+                <p>{header.pitch}</p>
+              </section>
+            )}
             <Skills />
             <WorkExperience />
             <Education />
@@ -472,7 +517,7 @@ export const BasicTemplate: React.FC<BasicTemplateProps> = ({
                   </>
                 ) : selectedTemplate === "modern" ? (
                   <>
-                    {header.pitch && (
+                    {pageIndex === 0 && header.pitch && (
                       <section className="modern-about">
                         <div className="title">About Me</div>
                         <p>{header.pitch}</p>

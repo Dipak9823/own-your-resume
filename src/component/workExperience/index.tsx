@@ -20,6 +20,7 @@ import StartEndDateField, {
 } from "../../common/startEndDateField";
 
 export type WorkExperienceDataType = {
+  id: string;
   organisation: string;
   position: string;
   description: string;
@@ -47,8 +48,6 @@ const WorkExperience: React.FC<Props> = ({
 }) => {
   const dispatch = useAppDispatch();
   const workExperience = useAppSelector((state) => state.workExperience);
-
-  console.log("workExperience is---", workExperience);
 
   const handleOrganisationChange = (
     index: number,

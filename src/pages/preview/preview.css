@@ -1,3 +1,13 @@
+.preview-download-message {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 10px 24px;
+  color: #8f3028;
+  background: #fff3ef;
+  font-size: 13px;
+}
+
 .preview-page {
   min-height: 100vh;
   background: #eeeae3;

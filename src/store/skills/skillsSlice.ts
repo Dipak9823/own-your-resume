@@ -2,13 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 type SkillsState = string[];
 
-const initialState: SkillsState = [
-  "React",
-  "TypeScript",
-  "JavaScript",
-  "Node.js",
-  "CSS Architecture",
-];
+const initialState: SkillsState = [];
 
 const skillsSlice = createSlice({
   name: "skills",

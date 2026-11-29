@@ -43,6 +43,22 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 
 Set `REACT_APP_AUTH_API_URL` to the base URL of an authentication server. The provider buttons redirect to `GET /oauth/{provider}/start?flow=login|register`, where provider is `google`, `linkedin`, or `facebook`. The server must handle provider app credentials, callbacks, authorization-code exchange, and returning an authenticated session. Keep provider secrets on the server, never in this React app.
 
+## Resume API setup
+
+The editor uses the Express API for account sessions, templates, resume storage,
+and export history. Start the backend and apply its database migrations/seeds,
+then copy `.env.example` to `.env` in this frontend directory and set
+`REACT_APP_API_URL` to the backend API base (for example
+`http://localhost:4000/api/v1`). Restart the React development server after
+changing this value.
+
+Register or sign in before creating a resume. The API access token is kept in
+memory and refreshed through the backend's HttpOnly refresh-token cookie. The
+editor loads the selected resume from the database and saves changes
+automatically; the dashboard lists saved resumes and supports duplicate/delete.
+PDF downloads remain client-generated, while successful downloads are recorded
+in the account's export history.
+
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).

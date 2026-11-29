@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import DivInput from "../../../common/inputField/divInput";
 import "./headerDetails.css";
-import { TitleKey } from "../../../common/title";
 import { useAppDispatch, useAppSelector } from "../../../store/root";
 import { setHeaderField } from "../../../store/header/headerSlice";
 
@@ -14,8 +13,6 @@ export type HeaderType = {
 const HeaderDetails = ({ editable = true }: { editable?: boolean }) => {
   const dispatch = useAppDispatch();
   const headerData = useAppSelector((state) => state.header);
-
-  console.log("header data", headerData);
 
   const handleHeaderChange = (field: keyof HeaderType, value: string) => {
     dispatch(setHeaderField({ field, value }));

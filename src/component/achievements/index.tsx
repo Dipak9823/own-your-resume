@@ -10,6 +10,7 @@ import {
 } from "../../store/achievements/achievementsSlice";
 
 export type AchievementsDataType = {
+  id: string;
   title: string;
   organisationName: string;
 };
@@ -52,13 +53,20 @@ const Achievement: React.FC<Props> = ({
     <div className="achievements">
       {!editable && showTitle && <Title titleName="Achievements" />}
       <div className="achievement-details">
+        {editable && achievements.length === 0 && (
+          <AddDeleteButton
+            handleAdd={addAchievements}
+            handleDelete={() => undefined}
+            showDelete={false}
+          />
+        )}
         {achievements
           .slice(startIndex, endIndex)
           .map((achievement, visibleIndex) => {
             const index = startIndex + visibleIndex;
 
             return (
-              <div className="achievement-item" key={index}>
+              <div className="achievement-item" key={achievement.id}>
                 {editable ? (
                   <DivInput
                     placeholder=""
@@ -74,7 +82,7 @@ const Achievement: React.FC<Props> = ({
                   <span
                     className="achievement-placeholder title"
                     style={{
-                      fontSize: "22px",
+                      fontSize: "18px",
                       fontWeight: "bold",
                       display: "block",
                     }}

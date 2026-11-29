@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import BrandMark from "../../common/brandMark";
+import AccountMenu from "../../component/accountMenu";
+import { User } from "../../api/client";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import html2canvas from "html2canvas";
@@ -13,6 +15,10 @@ type PreviewProps = {
   selectedTemplate: string;
   onBack: () => void;
   onEdit: () => void;
+  onExport: () => Promise<void>;
+  user: User | null;
+  onNavigate: (route: "/profile" | "/resumes") => void;
+  onLogout: () => void;
 };
 
 const SelectedTemplate: React.FC<{ template: string }> = ({ template }) => {
@@ -25,8 +31,13 @@ const Preview: React.FC<PreviewProps> = ({
   selectedTemplate,
   onBack,
   onEdit,
+  onExport,
+  user,
+  onNavigate,
+  onLogout,
 }) => {
   const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadMessage, setDownloadMessage] = useState("");
 
   const handleDownload = async () => {
     if (isDownloading) return;
@@ -40,6 +51,7 @@ const Preview: React.FC<PreviewProps> = ({
     if (pages.length === 0) return;
 
     setIsDownloading(true);
+    setDownloadMessage("");
 
     try {
       const pdf = new jsPDF({
@@ -77,8 +89,12 @@ const Preview: React.FC<PreviewProps> = ({
       }
 
       pdf.save("resume.pdf");
+      await onExport();
+      setDownloadMessage("PDF downloaded and saved to your export history.");
     } catch (error) {
-      console.error("Unable to download resume PDF", error);
+      setDownloadMessage(
+        error instanceof Error ? error.message : "Unable to complete PDF export.",
+      );
     } finally {
       setIsDownloading(false);
     }
@@ -124,8 +140,14 @@ const Preview: React.FC<PreviewProps> = ({
           >
             Edit resume
           </button>
+          <AccountMenu user={user} onNavigate={onNavigate} onLogout={onLogout} />
         </div>
       </header>
+      {downloadMessage && (
+        <p className="preview-download-message" role="status">
+          {downloadMessage}
+        </p>
+      )}
       <main className="preview-canvas">
         <SelectedTemplate template={selectedTemplate} />
       </main>

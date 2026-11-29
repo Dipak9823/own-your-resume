@@ -2,13 +2,10 @@ import React from 'react'
 import './login.css'
 import { LoginForm } from '../../component/loginForm'
 
-export const Login: React.FC = () => {
-    const handleLogin = (email: string, password: string) => {
-
-    }
+export const Login: React.FC<{ onSubmit: (email: string, password: string) => Promise<void> }> = ({ onSubmit }) => {
     return (
         <div className='login'> 
-            <LoginForm  onSubmit={handleLogin} />
+            <LoginForm onSubmit={onSubmit} />
         </div>
     )
 }

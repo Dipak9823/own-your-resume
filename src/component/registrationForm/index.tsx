@@ -12,7 +12,7 @@ type RegistrationData = {
 };
 
 interface RegistrationFormProps {
-  onSubmit: (formData: RegistrationData) => void;
+  onSubmit: (formData: RegistrationData) => Promise<void> | void;
 }
 
 export const RegistrationForm: React.FC<RegistrationFormProps> = ({
@@ -25,6 +25,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
     confirmPassword: "",
   });
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -34,7 +35,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
     }));
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setMessage("");
 
@@ -43,8 +44,16 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       return;
     }
 
-    onSubmit(formData);
-    setMessage("Account creation is not connected yet.");
+    setIsSubmitting(true);
+    try {
+      await onSubmit(formData);
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Unable to create your account.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -97,8 +106,8 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
               {message}
             </p>
           )}
-          <button className="auth-form-submit" type="submit">
-            Create account <span aria-hidden="true">→</span>
+          <button className="auth-form-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Creating account..." : "Create account"} <span aria-hidden="true">→</span>
           </button>
         </form>
         <AuthProviderButtons flow="register" />

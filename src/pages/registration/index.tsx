@@ -3,19 +3,17 @@ import { RegistrationForm } from "../../component/registrationForm";
 
 import "./registration.css";
 
-export const Registration: React.FC = () => {
-  const handleRegistration = (formData: {
+export const Registration: React.FC<{
+  onSubmit: (formData: {
     name: string;
     email: string;
     password: string;
     confirmPassword: string;
-  }) => {
-    void formData;
-  };
-
+  }) => Promise<void>;
+}> = ({ onSubmit }) => {
   return (
     <div className="registration">
-      <RegistrationForm onSubmit={handleRegistration} />
+      <RegistrationForm onSubmit={onSubmit} />
     </div>
   );
 };

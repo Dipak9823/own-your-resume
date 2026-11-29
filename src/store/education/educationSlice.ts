@@ -1,43 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { EducationDataType } from "../../component/education";
+import { createEntryId } from "../createEntryId";
 
 type EducationState = EducationDataType[];
 
-const initialState: EducationState = [
-  {
-    studyProgram: "BSc Computer Science",
-    institute: "University of California, Berkeley",
-    startMonth: "September",
-    startYear: "2015",
-    endMonth: "May",
-    endYear: "2019",
-    city: "Berkeley, CA",
-    course: "Software Engineering and Human-Computer Interaction",
-    grade: "3.8 GPA",
-  },
-  {
-    studyProgram: "MS Human-Centered Design",
-    institute: "University of Washington",
-    startMonth: "September",
-    startYear: "2012",
-    endMonth: "June",
-    endYear: "2014",
-    city: "Seattle, WA",
-    course: "Interaction Design, Design Research, UX Strategy",
-    grade: "3.9 GPA",
-  },
-  {
-    studyProgram: "BSc Information Systems",
-    institute: "University of Texas at Austin",
-    startMonth: "August",
-    startYear: "2008",
-    endMonth: "May",
-    endYear: "2012",
-    city: "Austin, TX",
-    course: "Web Systems, Data Modeling, Product Design",
-    grade: "3.7 GPA",
-  },
-];
+const initialState: EducationState = [];
 
 const educationSlice = createSlice({
   name: "education",
@@ -48,6 +15,7 @@ const educationSlice = createSlice({
     },
     addEducation(state) {
       state.push({
+        id: createEntryId(),
         studyProgram: "",
         institute: "",
         startMonth: "",

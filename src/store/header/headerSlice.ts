@@ -2,10 +2,9 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { HeaderType } from "../../component/header/headerDetails";
 
 const initialState: HeaderType = {
-  name: "Alex Morgan",
-  professionalTitle: "Senior Frontend Engineer",
-  pitch:
-    "Frontend engineer building accessible, high-performing products with React and TypeScript.",
+  name: "",
+  professionalTitle: "",
+  pitch: "",
 };
 
 const headerSlice = createSlice({
