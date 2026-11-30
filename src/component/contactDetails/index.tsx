@@ -6,6 +6,10 @@ import DivInput from "../../common/inputField/divInput";
 import "./contactDetails.css";
 import { useAppDispatch, useAppSelector } from "../../store/root";
 import { setContactField } from "../../store/contactDetails/contactDetailsSlice";
+import {
+  resumeFieldLimits,
+  resumeFieldSchemas,
+} from "../../validation/resume";
 
 export type ContactDetailsType = {
   email: string;
@@ -48,6 +52,8 @@ const ContactDetails = ({
               value={contactDetailData.email}
               placeholder=""
               label="Enter Your Email"
+              maxLength={resumeFieldLimits.contact.email}
+              validationSchema={resumeFieldSchemas.contactEmail}
             />
           ) : (
             <span className="resume-contact-value">
@@ -66,6 +72,8 @@ const ContactDetails = ({
               value={contactDetailData.linkedin}
               placeholder=""
               label="Enter your linked profile url"
+              maxLength={resumeFieldLimits.contact.linkedin}
+              validationSchema={resumeFieldSchemas.linkedIn}
             />
           ) : (
             <span className="resume-contact-value">
@@ -84,6 +92,8 @@ const ContactDetails = ({
               value={contactDetailData.mobileNo}
               placeholder=""
               label="Enter Your Phone No."
+              maxLength={resumeFieldLimits.contact.mobileNo}
+              validationSchema={resumeFieldSchemas.phone}
             />
           ) : (
             <span className="resume-contact-value">

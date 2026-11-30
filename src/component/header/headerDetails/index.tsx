@@ -3,6 +3,10 @@ import DivInput from "../../../common/inputField/divInput";
 import "./headerDetails.css";
 import { useAppDispatch, useAppSelector } from "../../../store/root";
 import { setHeaderField } from "../../../store/header/headerSlice";
+import {
+  resumeFieldLimits,
+  resumeFieldSchemas,
+} from "../../../validation/resume";
 
 export type HeaderType = {
   name: string;
@@ -27,6 +31,8 @@ const HeaderDetails = ({ editable = true }: { editable?: boolean }) => {
             placeholder=""
             label="Name"
             value={headerData.name}
+            maxLength={resumeFieldLimits.header.name}
+            validationSchema={resumeFieldSchemas.name}
             fontSize="16px"
           />
         ) : (
@@ -40,6 +46,7 @@ const HeaderDetails = ({ editable = true }: { editable?: boolean }) => {
             value={headerData.professionalTitle}
             placeholder=""
             label="Professional Title"
+            maxLength={resumeFieldLimits.header.professionalTitle}
             fontWeight="lighter"
           />
         ) : (
@@ -55,6 +62,7 @@ const HeaderDetails = ({ editable = true }: { editable?: boolean }) => {
             value={headerData.pitch}
             placeholder=""
             label="Pitch"
+            maxLength={resumeFieldLimits.header.pitch}
           />
         ) : (
           <p className="resume-pitch">{headerData.pitch}</p>

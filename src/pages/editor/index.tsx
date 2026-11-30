@@ -13,7 +13,7 @@ import ContactDetails from "../../component/contactDetails";
 import HeaderDetails from "../../component/header/headerDetails";
 import SectionsSidebar from "../../component/sectionSidebar/SectionsSidedbar";
 import SectionEditor from "../../component/sectionSidebar/SectionEditor";
-import { api, ResumeContent, User } from "../../api/client";
+import { api, ApiError, ResumeContent, User } from "../../api/client";
 import { useAppDispatch, useAppSelector } from "../../store/root";
 import { setHeader } from "../../store/header/headerSlice";
 import { setContact } from "../../store/contactDetails/contactDetailsSlice";
@@ -24,6 +24,7 @@ import { setAchievements } from "../../store/achievements/achievementsSlice";
 import { setLanguages } from "../../store/language/languageSlice";
 import { setSkills } from "../../store/skills/skillsSlice";
 import { createEntryId } from "../../store/createEntryId";
+import { normalizeProjectDateRange } from "../../component/projects/projectDateRange";
 
 type EditorProps = {
   resumeId: string;
@@ -114,26 +115,32 @@ function ResumeEditorPage({
           ...entry,
           id: entry.id || createEntryId(),
         }));
-        content.projects = (content.projects ?? []).map((entry) => ({
-          ...entry,
-          id: entry.id || createEntryId(),
-        }));
+        const projects = (content.projects ?? []).map((entry) => {
+          const dateRange = normalizeProjectDateRange(entry);
+          return {
+            id: entry.id || createEntryId(),
+            name: entry.name,
+            ...dateRange,
+            description: entry.description,
+          };
+        });
         content.achievements = (content.achievements ?? []).map((entry) => ({
           ...entry,
           id: entry.id || createEntryId(),
         }));
-        baseContentRef.current = content;
+        const normalizedContent = { ...content, projects };
+        baseContentRef.current = normalizedContent;
         versionRef.current = resume.version;
 
         batch(() => {
-          dispatch(setHeader(content.header));
-          dispatch(setContact(content.contactDetails));
-          dispatch(setWorkExperience(content.workExperience));
-          dispatch(setEducation(content.education));
-          dispatch(setSkills(content.skills));
-          dispatch(setProjects(content.projects));
-          dispatch(setAchievements(content.achievements));
-          dispatch(setLanguages(content.languages));
+          dispatch(setHeader(normalizedContent.header));
+          dispatch(setContact(normalizedContent.contactDetails));
+          dispatch(setWorkExperience(normalizedContent.workExperience));
+          dispatch(setEducation(normalizedContent.education));
+          dispatch(setSkills(normalizedContent.skills));
+          dispatch(setProjects(normalizedContent.projects));
+          dispatch(setAchievements(normalizedContent.achievements));
+          dispatch(setLanguages(normalizedContent.languages));
         });
         if (resume.template?.slug) onTemplateLoaded(resume.template.slug);
         setIsLoaded(true);
@@ -170,6 +177,12 @@ function ResumeEditorPage({
       }
     } catch (error) {
       pendingContentRef.current = null;
+      if (error instanceof ApiError && error.fieldErrors.length > 0) {
+        setSaveStatus("Review highlighted fields to save changes");
+        onSaveError(null);
+        return;
+      }
+
       const message =
         error instanceof Error ? error.message : "Unable to save resume.";
       const status = message.includes("changed by another request")

@@ -108,7 +108,7 @@
 
 .dashboard-intro {
   max-width: 1240px;
-  margin: 108px auto 52px;
+  margin: 40px auto 52px;
 }
 
 .eyebrow {
@@ -999,7 +999,7 @@
     margin-left: auto;
   }
   .dashboard-intro {
-    margin: 70px 0 38px;
+    margin: 32px 0 38px;
   }
   .dashboard-intro h1 {
     letter-spacing: -1.5px;

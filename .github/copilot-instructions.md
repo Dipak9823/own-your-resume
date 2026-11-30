@@ -4,7 +4,7 @@
 
 **own-your-resume-ui** is a React-based resume builder with a multi-section editor interface. Users edit resume sections (Personal Info, Contact, Work Experience, Education, Skills, Projects, Achievements, Languages) through a tabbed sidebar interface, which updates Redux state. The editor displays a live preview using a paginated resume template system.
 
-**Tech Stack**: React 18, TypeScript, Redux Toolkit, Create React App, FontAwesome icons
+**Tech Stack**: React 18, TypeScript, Redux Toolkit, Vite, Vitest, FontAwesome icons
 
 ---
 
@@ -61,10 +61,10 @@
 
 ### Running the Application
 ```bash
-npm install                # Install dependencies (Create React App)
-npm start                  # Start dev server (http://localhost:3000)
-npm test                   # Run tests in watch mode
-npm run build              # Production build (creates /build folder)
+npm install                # Install dependencies
+npm start                  # Start Vite dev server (http://localhost:5173)
+npm test                   # Run tests once with Vitest
+npm run build              # Type-check and create production build in /dist
 ```
 
 ### Development Tips
@@ -205,10 +205,9 @@ const handleChange = (field, value) => {
 ## Quick Reference Commands
 
 ```bash
-npm start          # Dev server
-npm test           # Test watch mode
-npm run build      # Prod build
-npm run eject      # ⚠️ One-way: exposes webpack config
+npm start          # Vite dev server
+npm test           # Run tests once
+npm run build      # Type-check and create production build
 ```
 
 **Install dependencies** (if new packages added):

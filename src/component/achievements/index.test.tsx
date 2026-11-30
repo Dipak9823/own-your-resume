@@ -17,7 +17,7 @@ test("adds and edits achievements when the resume starts empty", () => {
     </Provider>,
   );
 
-  fireEvent.click(screen.getByRole("button", { name: "Add item" }));
+  fireEvent.click(screen.getByRole("button", { name: "Add Achievement" }));
 
   const fields = container.querySelectorAll('[contenteditable="true"]');
   expect(fields).toHaveLength(2);
@@ -26,4 +26,21 @@ test("adds and edits achievements when the resume starts empty", () => {
   expect(store.getState().achievements).toEqual([
     expect.objectContaining({ title: "Community Award" }),
   ]);
+});
+
+test("adds and removes achievement cards with the shared project controls", () => {
+  store.dispatch(resetAchievements());
+  render(
+    <Provider store={store}>
+      <Achievement editable />
+    </Provider>,
+  );
+
+  fireEvent.click(screen.getByRole("button", { name: "Add Achievement" }));
+  fireEvent.click(screen.getByRole("button", { name: "Add Achievement" }));
+  expect(store.getState().achievements).toHaveLength(2);
+  expect(screen.getAllByTitle("Delete Project")).toHaveLength(2);
+
+  fireEvent.click(screen.getAllByTitle("Delete Project")[1]);
+  expect(store.getState().achievements).toHaveLength(1);
 });

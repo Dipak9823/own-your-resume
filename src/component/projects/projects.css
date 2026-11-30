@@ -58,28 +58,9 @@
 }
 
 .project-date-editor {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.project-date-editor .field-shell {
-  flex: 1;
+  width: 100%;
   min-width: 0;
-}
-
-.project-present-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-bottom: 12px;
-  color: #1d2926;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.project-present-option input {
-  margin: 0;
+  display: block;
 }
 
 .project-item .delete-button {

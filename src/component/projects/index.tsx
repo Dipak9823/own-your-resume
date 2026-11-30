@@ -5,17 +5,24 @@ import "./projects.css";
 import { Title } from "../../common/title";
 import AddProjectButton from "../../common/addButton";
 import DeleteProjectButton from "../../common/deleteButton";
+import StartEndDateField, {
+  DateRangeValue,
+} from "../../common/startEndDateField";
 import { useAppDispatch, useAppSelector } from "../../store/root";
 import {
   addProject,
   removeProject,
   updateProjectField,
 } from "../../store/project/projectSlice";
+import { resumeFieldLimits } from "../../validation/resume";
 
 export type ProjectDataType = {
   id: string;
   name: string;
-  startEndDate: string;
+  startMonth: string;
+  startYear: string;
+  endMonth: string;
+  endYear: string;
   description: Array<string>;
 };
 
@@ -24,15 +31,6 @@ type Props = {
   startIndex?: number;
   endIndex?: number;
   showTitle?: boolean;
-};
-
-const hasPresentEndDate = (dateRange: string) =>
-  /(?:^|-\s*)present$/i.test(dateRange.trim());
-
-const getProjectStartYear = (dateRange: string) => {
-  const rangeWithoutPresent = dateRange.trim().replace(/\s*-\s*present$/i, "");
-  if (!rangeWithoutPresent || /^present$/i.test(rangeWithoutPresent)) return "";
-  return rangeWithoutPresent.split(/\s*-\s*/)[0]?.trim() ?? "";
 };
 
 const Projects: React.FC<Props> = ({
@@ -53,9 +51,14 @@ const Projects: React.FC<Props> = ({
     key: keyof ProjectDataType,
     value: string,
   ) => {
-    if (key !== "description") {
-      dispatch(updateProjectField({ index, field: key, value }));
-    }
+    if (key === "description") return;
+    dispatch(updateProjectField({ index, field: key, value }));
+  };
+
+  const handleDateRangeChange = (index: number, value: DateRangeValue) => {
+    (Object.keys(value) as Array<keyof DateRangeValue>).forEach((field) => {
+      handleOnProjectChange(index, field, value[field]);
+    });
   };
 
   const handleDescriptionChange = (
@@ -112,6 +115,7 @@ const Projects: React.FC<Props> = ({
                   placeholder=""
                   label="Project Name"
                   value={project.name}
+                  maxLength={resumeFieldLimits.projects.name}
                   onChange={(value) =>
                     handleOnProjectChange(index, "name", value)
                   }
@@ -131,40 +135,22 @@ const Projects: React.FC<Props> = ({
                 </span>
               )}
 
-              {editable ? (
-                <div className="project-date-editor">
-                  <DivInput
-                    placeholder="2023 - Present"
-                    label="Project years"
-                    value={project.startEndDate}
-                    onChange={(value) =>
-                      handleOnProjectChange(index, "startEndDate", value)
-                    }
-                    fontSize="11px"
-                    color="#68726f"
-                  />
-                  <label className="project-present-option">
-                    <input
-                      type="checkbox"
-                      checked={hasPresentEndDate(project.startEndDate)}
-                      onChange={(event) => {
-                        const startYear = getProjectStartYear(
-                          project.startEndDate,
-                        );
-                        const nextDate = event.target.checked
-                          ? [startYear, "Present"].filter(Boolean).join(" - ")
-                          : startYear;
-                        handleOnProjectChange(index, "startEndDate", nextDate);
-                      }}
-                    />
-                    Present
-                  </label>
-                </div>
-              ) : (
-                <div className="start-end-date">
-                  {project.startEndDate || ""}
-                </div>
-              )}
+              <div className="date-range-wrapper project-date-editor">
+                <StartEndDateField
+                  groupLabel="Project date range"
+                  editable={editable}
+                  allowPresent={editable}
+                  value={{
+                    startMonth: project.startMonth,
+                    startYear: project.startYear,
+                    endMonth: project.endMonth,
+                    endYear: project.endYear,
+                  }}
+                  onChange={(dateValue) =>
+                    handleDateRangeChange(index, dateValue)
+                  }
+                />
+              </div>
               <div className="project-description">
                 <div className="description-title">Description</div>
                 <TaskManager
@@ -173,6 +159,7 @@ const Projects: React.FC<Props> = ({
                     handleDescriptionChange(index, taskIndex, value)
                   }
                   editable={editable}
+                  maxLength={resumeFieldLimits.projects.description}
                 />
               </div>
             </div>

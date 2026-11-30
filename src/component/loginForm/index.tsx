@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { AuthInputField } from "../../common/authInputField";
 import AuthPageFrame from "../authPageFrame";
 import AuthProviderButtons from "../authProviderButtons";
+import { loginFormSchema } from "../../validation/auth";
+import { useValidatedForm } from "../../validation/useValidatedForm";
 import "./loginForm.css";
 
 interface LoginFormProps {
@@ -9,22 +11,11 @@ interface LoginFormProps {
 }
 
 export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const form = useValidatedForm(loginFormSchema, { email: "", password: "" });
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    setMessage("");
-    setIsSubmitting(true);
-    try {
-      await onSubmit(email, password);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to sign in.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    await form.submit((values) => onSubmit(values.email, values.password));
   };
 
   return (
@@ -43,7 +34,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
             inputType="email"
             label="Email address"
             autoComplete="email"
-            handleOnChange={(event) => setEmail(event.target.value)}
+            value={form.values.email}
+            error={form.getFieldError("email")}
+            disabled={form.isSubmitting}
+            handleOnChange={(event) => form.setFieldValue("email", event.target.value)}
+            handleOnBlur={() => form.validateField("email")}
           />
           <AuthInputField
             inputId="password"
@@ -52,18 +47,22 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
             inputType="password"
             label="Password"
             autoComplete="current-password"
-            handleOnChange={(event) => setPassword(event.target.value)}
+            value={form.values.password}
+            error={form.getFieldError("password")}
+            disabled={form.isSubmitting}
+            handleOnChange={(event) => form.setFieldValue("password", event.target.value)}
+            handleOnBlur={() => form.validateField("password")}
           />
           <label className="auth-remember-option">
             <input type="checkbox" />
             Keep me signed in
           </label>
-          <button className="auth-form-submit" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Signing in..." : "Sign in"} <span aria-hidden="true">→</span>
+          <button className="auth-form-submit" type="submit" disabled={form.isSubmitting}>
+            {form.isSubmitting ? "Signing in..." : "Sign in"} <span aria-hidden="true">→</span>
           </button>
-          {message && (
-            <p className="auth-form-message" role="status">
-              {message}
+          {form.formError && (
+            <p className="auth-form-message" role="alert">
+              {form.formError}
             </p>
           )}
         </form>

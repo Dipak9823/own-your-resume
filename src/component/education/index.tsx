@@ -14,6 +14,10 @@ import {
   removeEducation,
   updateEducationField,
 } from "../../store/education/educationSlice";
+import {
+  resumeFieldLimits,
+  resumeFieldSchemas,
+} from "../../validation/resume";
 
 export type EducationDataType = {
   id: string;
@@ -115,6 +119,8 @@ const Education: React.FC<Props> = ({
                     placeholder=""
                     label="Institute/University"
                     value={data.institute}
+                    maxLength={resumeFieldLimits.education.institute}
+                    validationSchema={resumeFieldSchemas.educationInstitute}
                     onChange={(value) =>
                       handleEducationChange(index, "institute", value)
                     }
@@ -137,6 +143,7 @@ const Education: React.FC<Props> = ({
                 <div className="date-city">
                   <div className="date-range-wrapper">
                     <StartEndDateField
+                      groupLabel="Education date range"
                       editable={editable}
                       value={{
                         startMonth: data.startMonth,
@@ -155,6 +162,7 @@ const Education: React.FC<Props> = ({
                         placeholder=""
                         label="City"
                         value={data.city}
+                        maxLength={resumeFieldLimits.education.city}
                         onChange={(value) =>
                           handleEducationChange(index, "city", value)
                         }
@@ -177,6 +185,8 @@ const Education: React.FC<Props> = ({
                   placeholder=""
                   label="Study Program"
                   value={data.studyProgram}
+                  maxLength={resumeFieldLimits.education.studyProgram}
+                  validationSchema={resumeFieldSchemas.educationProgram}
                   onChange={(value) =>
                     handleEducationChange(index, "studyProgram", value)
                   }
@@ -204,6 +214,7 @@ const Education: React.FC<Props> = ({
                       placeholder=""
                       label="course"
                       value={data.course}
+                      maxLength={resumeFieldLimits.education.course}
                       onChange={(value) =>
                         handleEducationChange(index, "course", value)
                       }
@@ -224,6 +235,7 @@ const Education: React.FC<Props> = ({
                       placeholder=""
                       label="GPA"
                       value={data.grade}
+                      maxLength={resumeFieldLimits.education.grade}
                       onChange={(value) =>
                         handleEducationChange(index, "grade", value)
                       }

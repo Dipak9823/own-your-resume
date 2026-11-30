@@ -75,17 +75,9 @@
 }
 
 .languages .element-add {
-  display: flex;
   width: 100%;
   height: auto;
   margin-top: 0;
-  align-items: center;
-  gap: 10px;
-}
-
-.languages .element-add .input-container {
-  flex: 1;
-  margin-bottom: 0;
 }
 
 .languages .element-add .custom-input {
@@ -107,11 +99,4 @@
     600 12px "Manrope",
     sans-serif;
   white-space: nowrap;
-}
-
-@media (max-width: 520px) {
-  .languages .element-add {
-    align-items: stretch;
-    flex-direction: column;
-  }
 }

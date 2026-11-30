@@ -360,24 +360,6 @@
   width: 100%;
   min-width: 0;
 }
-.section-form-panel .organisation-details .date-range-field {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.section-form-panel .organisation-details .date-range-block,
-.section-form-panel .organisation-details .date-range-inputs {
-  min-width: 0;
-}
-.section-form-panel .organisation-details .date-range-inputs {
-  gap: 4px;
-}
-.section-form-panel .organisation-details .date-range-inputs input {
-  width: 0;
-  min-width: 0;
-  flex: 1 1 0;
-  padding-right: 2px;
-  padding-left: 2px;
-}
 .section-form-panel .organisation-details .date-city > .field-shell {
   width: 100%;
   min-width: 0;

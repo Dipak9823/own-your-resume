@@ -1,12 +1,13 @@
 .date-range-field {
   display: grid;
-  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
 }
 
 .date-range-block {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 4px;
 }
@@ -21,12 +22,12 @@
 
 .date-range-label {
   color: #68726f;
+  font-family: "DM Mono", monospace;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-family: "DM Mono", monospace;
   text-align: left;
+  text-transform: uppercase;
 }
 
 .date-range-present {
@@ -62,6 +63,7 @@
 
 .date-range-inputs input {
   width: 86px;
+  min-width: 0;
   min-height: 38px;
   padding: 0.55rem 0.15rem;
   border: 0;
@@ -69,8 +71,8 @@
   border-radius: 0;
   background: transparent;
   color: #1d2926;
-  font-size: 13px;
   font-family: "Manrope", sans-serif;
+  font-size: 13px;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -78,6 +80,10 @@
 .date-range-inputs input:focus {
   border-bottom-color: #b46553;
   box-shadow: none;
+}
+
+.date-range-inputs input[aria-invalid="true"] {
+  border-bottom-color: #b42318;
 }
 
 .date-range-inputs input::placeholder {
@@ -88,4 +94,14 @@
   color: #68726f;
   font-size: 15px;
   line-height: 1;
+}
+
+.date-range-error {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  padding: 0;
+  color: #b42318;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: left;
 }

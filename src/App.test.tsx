@@ -1,6 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
+import { vi } from "vitest";
 import App from "./App";
 import { store } from "./store";
 
@@ -12,7 +13,7 @@ const response = (data: unknown, status = 200) =>
   } as Response);
 
 test("loads templates from the API and shows the resume dashboard", async () => {
-  global.fetch = jest.fn((input: RequestInfo | URL) => {
+  vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL) => {
     const url = String(input);
     if (url.endsWith("/auth/refresh")) {
       return response({ success: false, message: "Refresh token required" }, 401);
@@ -33,7 +34,7 @@ test("loads templates from the API and shows the resume dashboard", async () => 
         ],
       },
     });
-  }) as jest.Mock;
+  }));
 
   render(<App />);
 
@@ -47,19 +48,19 @@ test("loads templates from the API and shows the resume dashboard", async () => 
 
 test("does not refresh the session when opening the login page", async () => {
   window.history.replaceState({}, "", "/login");
-  global.fetch = jest.fn() as jest.Mock;
+  vi.stubGlobal("fetch", vi.fn());
 
   render(<App />);
 
   expect(
     await screen.findByRole("heading", { name: "Welcome back." }),
   ).toBeInTheDocument();
-  expect(global.fetch).not.toHaveBeenCalled();
+  expect(globalThis.fetch).not.toHaveBeenCalled();
 });
 
 test("loads templates after login and displays them on the dashboard", async () => {
   window.history.replaceState({}, "", "/login");
-  global.fetch = jest.fn((input: RequestInfo | URL, init?: RequestInit) => {
+  vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.endsWith("/auth/login")) {
       return response({
@@ -105,7 +106,7 @@ test("loads templates after login and displays them on the dashboard", async () 
       });
     }
     throw new Error(`Unexpected API request: ${url}`);
-  }) as jest.Mock;
+  }));
 
   render(<App />);
 
@@ -123,7 +124,7 @@ test("loads templates after login and displays them on the dashboard", async () 
     }),
   ).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "ATS Basic" })).toBeInTheDocument();
-  expect(global.fetch).toHaveBeenCalledWith(
+  expect(globalThis.fetch).toHaveBeenCalledWith(
     expect.stringContaining("/templates"),
     expect.anything(),
   );
@@ -133,7 +134,7 @@ test("sends a newly registered user to login and ends the registration session",
   window.localStorage.clear();
   window.history.replaceState({}, "", "/registration");
 
-  global.fetch = jest.fn((input: RequestInfo | URL, init?: RequestInit) => {
+  vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.endsWith("/auth/register")) {
       expect(JSON.parse(String(init?.body))).toEqual({
@@ -165,12 +166,12 @@ test("sends a newly registered user to login and ends the registration session",
       } as Response);
     }
     throw new Error(`Unexpected API request: ${url}`);
-  }) as jest.Mock;
+  }));
 
   render(<App />);
 
   expect(await screen.findByLabelText("Full name")).toBeInTheDocument();
-  expect(global.fetch).not.toHaveBeenCalled();
+  expect(globalThis.fetch).not.toHaveBeenCalled();
 
   fireEvent.change(await screen.findByLabelText("Full name"), {
     target: { value: "Ada Lovelace" },
@@ -190,11 +191,11 @@ test("sends a newly registered user to login and ends the registration session",
     await screen.findByRole("heading", { name: "Welcome back." }),
   ).toBeInTheDocument();
   expect(window.location.pathname).toBe("/login");
-  expect(global.fetch).not.toHaveBeenCalledWith(
+  expect(globalThis.fetch).not.toHaveBeenCalledWith(
     expect.stringContaining("/auth/refresh"),
     expect.anything(),
   );
-  expect(global.fetch).toHaveBeenCalledWith(
+  expect(globalThis.fetch).toHaveBeenCalledWith(
     expect.stringContaining("/auth/logout"),
     expect.anything(),
   );
@@ -204,7 +205,7 @@ test("opens a new resume in the editor when a template is selected", async () =>
   window.localStorage.clear();
   window.history.replaceState({}, "", "/dashboard");
 
-  global.fetch = jest.fn((input: RequestInfo | URL, init?: RequestInit) => {
+  vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.endsWith("/auth/refresh")) {
       return response({ success: true, data: { accessToken: "test-token" } });
@@ -287,7 +288,7 @@ test("opens a new resume in the editor when a template is selected", async () =>
       });
     }
     throw new Error(`Unexpected API request: ${url}`);
-  }) as jest.Mock;
+  }));
 
   render(
     <Provider store={store}>
@@ -307,7 +308,7 @@ test("keeps the dashboard focused on templates and opens saved resumes from the 
   window.localStorage.clear();
   window.history.replaceState({}, "", "/dashboard");
 
-  global.fetch = jest.fn((input: RequestInfo | URL) => {
+  vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL) => {
     const url = String(input);
     if (url.endsWith("/auth/refresh")) {
       return response({ success: true, data: { accessToken: "test-token" } });
@@ -395,7 +396,7 @@ test("keeps the dashboard focused on templates and opens saved resumes from the 
       });
     }
     throw new Error(`Unexpected API request: ${url}`);
-  }) as jest.Mock;
+  }));
 
   const { unmount } = render(
     <Provider store={store}>
@@ -421,7 +422,7 @@ test("keeps the dashboard focused on templates and opens saved resumes from the 
     await screen.findByRole("heading", { name: "Build your resume" }),
   ).toBeInTheDocument();
   expect(window.location.pathname).toBe("/own-your-resume/resume-id");
-  expect(global.fetch).toHaveBeenCalledWith(
+  expect(globalThis.fetch).toHaveBeenCalledWith(
     expect.stringContaining("/resumes/resume-id"),
     expect.anything(),
   );

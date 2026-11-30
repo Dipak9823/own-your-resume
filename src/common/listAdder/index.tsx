@@ -5,6 +5,7 @@ import DivInput from "../../common/inputField/divInput";
 import InputField from "../../common/inputField";
 import "./listAdder.css";
 import { Title } from "../title";
+import { resumeFieldLimits } from "../../validation/resume";
 
 interface ListAdderProps {
   title: string;
@@ -60,6 +61,7 @@ const ListAdder: React.FC<ListAdderProps> = ({
                   // label={`Enter ${title}`}
                   value={element}
                   hideBorder={true}
+                  maxLength={resumeFieldLimits.listItem}
                   onChange={(value) => {
                     const updated = [...listOfElement];
                     updated[index] = value;
@@ -77,14 +79,24 @@ const ListAdder: React.FC<ListAdderProps> = ({
       </div>
       {editable && (
         <div className="element-add">
-          <InputField
-            placeholder={`Enter your ${title}`}
-            type={"text"}
-            name={"element"}
-            value={element}
-            onChange={(e) => setElement(e.target.value)}
-          />
-          <button onClick={handleAddElement}>{addLabel}</button>
+          <div className="element-add-controls">
+            <div className="element-add-input">
+              <InputField
+                placeholder={`Enter your ${title}`}
+                type={"text"}
+                name={"element"}
+                value={element}
+                onChange={(e) => setElement(e.target.value)}
+                maxLength={resumeFieldLimits.listItem}
+              />
+            </div>
+            <button
+              className="element-add-button"
+              onClick={handleAddElement}
+            >
+              {addLabel}
+            </button>
+          </div>
         </div>
       )}
     </div>

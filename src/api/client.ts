@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  process.env.REACT_APP_API_URL ?? "http://localhost:4000/api/v1";
+  import.meta.env.VITE_API_URL ?? "http://localhost:4000/api/v1";
 
 export type User = {
   id: string;
@@ -60,6 +60,14 @@ export type ResumeContent = {
   projects: Array<{
     id: string;
     name: string;
+    startMonth: string;
+    startYear: string;
+    endMonth: string;
+    endYear: string;
+    description: string[];
+  } | {
+    id: string;
+    name: string;
     startEndDate: string;
     description: string[];
   }>;
@@ -114,6 +122,12 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public readonly status: number,
+    public readonly code = "API_ERROR",
+    public readonly fieldErrors: Array<{
+      field: string;
+      message: string;
+      code: string;
+    }> = [],
   ) {
     super(message);
     this.name = "ApiError";
@@ -130,12 +144,24 @@ function setAccessToken(token: string | null) {
 async function decodeResponse<T>(response: Response): Promise<T> {
   if (response.status === 204) return undefined as T;
   const body = (await response.json().catch(() => null)) as
-    | { message?: string; data?: T }
+    | {
+        message?: string;
+        code?: string;
+        data?: T;
+        errors?: Array<{ field?: string; path?: string; message?: string; code?: string }>;
+      }
     | null;
   if (!response.ok) {
     throw new ApiError(
       body?.message ?? `Request failed with status ${response.status}`,
       response.status,
+      body?.code,
+      (body?.errors ?? []).flatMap((error) => {
+        const field = error.field ?? error.path;
+        return field
+          ? [{ field, message: error.message ?? "Invalid value", code: error.code ?? "INVALID_VALUE" }]
+          : [];
+      }),
     );
   }
   if (!body || !("data" in body)) {

@@ -1,4 +1,5 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useId, useRef, useState, useEffect } from "react";
+import { z } from "zod";
 import "./divInput.css";
 
 interface DivInputProps {
@@ -15,6 +16,8 @@ interface DivInputProps {
   label?: string;
   subLabel?: string;
   hideBorder?: boolean;
+  maxLength?: number;
+  validationSchema?: z.ZodType<string>;
 }
 
 const DivInput: React.FC<DivInputProps> = ({
@@ -31,19 +34,47 @@ const DivInput: React.FC<DivInputProps> = ({
   label,
   subLabel,
   hideBorder = false,
+  maxLength,
+  validationSchema,
 }) => {
   const divRef = useRef<HTMLDivElement>(null);
+  const generatedId = useId();
+  const errorId = `${generatedId}-error`;
+  const [touched, setTouched] = useState(false);
+  const [error, setError] = useState("");
+
+  const validate = (content: string) => {
+    const result = validationSchema?.safeParse(content);
+    const message = result && !result.success
+      ? result.error.issues[0]?.message ?? "Invalid value."
+      : maxLength !== undefined && content.length > maxLength
+        ? `Use ${maxLength} characters or fewer.`
+        : "";
+    setError(message);
+    return message;
+  };
+
+  const getContent = () => {
+    const element = divRef.current;
+    return (element?.innerText || element?.textContent || "").trim();
+  };
+
   const handleInput = () => {
     if (divRef.current) {
-      let content = divRef.current.innerText.trim();
+      const content = getContent();
 
       if (content === "") {
-        // reset to empty so :empty CSS works
         divRef.current.innerText = "";
       }
 
-      onChange(content); // notify parent
+      validate(content);
+      onChange(content);
     }
+  };
+
+  const handleBlur = () => {
+    setTouched(true);
+    validate(getContent());
   };
 
   useEffect(() => {
@@ -88,9 +119,15 @@ const DivInput: React.FC<DivInputProps> = ({
         ref={divRef}
         contentEditable
         onInput={handleInput}
+        onBlur={handleBlur}
         onKeyPress={onKeyPress}
         data-placeholder={placeholder}
         className={`editable-input ${hideBorder ? "no-border" : ""}`}
+        role="textbox"
+        aria-label={label || placeholder || "Resume field"}
+        aria-multiline="true"
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
         style={{
           fontSize,
           fontFamily,
@@ -100,6 +137,11 @@ const DivInput: React.FC<DivInputProps> = ({
           outline: "none",
         }}
       />
+      {error && (
+        <span className="editable-input-error" id={errorId} role="alert">
+          {error}
+        </span>
+      )}
     </div>
   );
 };

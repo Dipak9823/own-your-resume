@@ -1,17 +1,20 @@
 import React, { useState } from "react";
 import DivInput from "../inputField/divInput";
+import { resumeFieldLimits } from "../../validation/resume";
 import "./taskManager.css";
 
 interface TaskManagerProps {
   tasks?: string[];
   handleTaskInputChange?: (index: number | null, value: string) => void;
   editable?: boolean;
+  maxLength?: number;
 }
 
 const TaskManager: React.FC<TaskManagerProps> = ({
   tasks = [],
   handleTaskInputChange,
   editable = false,
+  maxLength = resumeFieldLimits.workExperience.task,
 }) => {
   const [taskInput, setTaskInput] = useState("");
 
@@ -62,6 +65,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({
                     handleTaskInputChange && handleTaskInputChange(index, value)
                   }
                   placeholder="Enter a Task"
+                  maxLength={maxLength}
                 />
               </div>
             </div>
@@ -75,6 +79,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({
             onChange={(value) => setTaskInput(value)}
             value={taskInput}
             onKeyPress={handleKeyPress}
+            maxLength={maxLength}
           />
         </div>
       </div>

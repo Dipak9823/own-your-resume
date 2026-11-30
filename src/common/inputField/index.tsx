@@ -8,9 +8,18 @@ interface InputFieldProps {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     placeholder?: string;
     width?: string;
+    maxLength?: number;
 }
 
-const InputField: React.FC<InputFieldProps> = ({ type, name, value, onChange, placeholder, width }) => {
+const InputField: React.FC<InputFieldProps> = ({
+    type,
+    name,
+    value,
+    onChange,
+    placeholder,
+    width,
+    maxLength,
+}) => {
     const [isFocused, setIsFocused] = useState(false)
     const spanRef = useRef<HTMLSpanElement>(null);
 
@@ -32,6 +41,7 @@ const InputField: React.FC<InputFieldProps> = ({ type, name, value, onChange, pl
                 value={value}
                 onChange={onChange}
                 placeholder={placeholder}
+                maxLength={maxLength}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
             />

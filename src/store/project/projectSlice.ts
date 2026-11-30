@@ -14,7 +14,15 @@ const projectsSlice = createSlice({
       return action.payload;
     },
     addProject(state) {
-      state.push({ id: createEntryId(), name: "", startEndDate: "", description: [""] });
+      state.push({
+        id: createEntryId(),
+        name: "",
+        startMonth: "",
+        startYear: "",
+        endMonth: "",
+        endYear: "",
+        description: [""],
+      });
     },
     removeProject(state, action: PayloadAction<number>) {
       state.splice(action.payload, 1);

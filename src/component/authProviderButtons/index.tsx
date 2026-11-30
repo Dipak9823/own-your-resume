@@ -26,10 +26,10 @@ const AuthProviderButtons: React.FC<{ flow: AuthFlow }> = ({ flow }) => {
   const [message, setMessage] = useState("");
 
   const startOAuth = (provider: Provider) => {
-    const authApiUrl = process.env.REACT_APP_AUTH_API_URL;
+    const authApiUrl = import.meta.env.VITE_AUTH_API_URL;
     if (!authApiUrl) {
       setMessage(
-        "Social sign-in is not connected yet. Configure REACT_APP_AUTH_API_URL to enable it.",
+        "Social sign-in is not connected yet. Configure VITE_AUTH_API_URL to enable it.",
       );
       return;
     }

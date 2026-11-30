@@ -18,6 +18,10 @@ import AddProjectButton from "../../common/addButton";
 import StartEndDateField, {
   DateRangeValue,
 } from "../../common/startEndDateField";
+import {
+  resumeFieldLimits,
+  resumeFieldSchemas,
+} from "../../validation/resume";
 
 export type WorkExperienceDataType = {
   id: string;
@@ -144,6 +148,8 @@ const WorkExperience: React.FC<Props> = ({
                     placeholder=""
                     label="Organisation"
                     value={organisationData.organisation}
+                    maxLength={resumeFieldLimits.workExperience.organisation}
+                    validationSchema={resumeFieldSchemas.workOrganisation}
                     onChange={(value) =>
                       handleOrganisationChange(index, "organisation", value)
                     }
@@ -168,6 +174,8 @@ const WorkExperience: React.FC<Props> = ({
                     placeholder=""
                     label="Title/Position"
                     value={organisationData.position}
+                    maxLength={resumeFieldLimits.workExperience.position}
+                    validationSchema={resumeFieldSchemas.workPosition}
                     onChange={(value) =>
                       handleOrganisationChange(index, "position", value)
                     }
@@ -190,6 +198,7 @@ const WorkExperience: React.FC<Props> = ({
                 <div className="date-city">
                   <div className="date-range-wrapper">
                     <StartEndDateField
+                      groupLabel="Work experience date range"
                       editable={editable}
                       allowPresent={editable}
                       value={{
@@ -209,6 +218,7 @@ const WorkExperience: React.FC<Props> = ({
                       placeholder=""
                       label="City"
                       value={organisationData.city}
+                      maxLength={resumeFieldLimits.workExperience.city}
                       onChange={(value) =>
                         handleOrganisationChange(index, "city", value)
                       }
@@ -229,6 +239,7 @@ const WorkExperience: React.FC<Props> = ({
                     placeholder=""
                     label="Organization Description (optional)"
                     value={organisationData.description}
+                    maxLength={resumeFieldLimits.workExperience.description}
                     onChange={(value) =>
                       handleOrganisationChange(index, "description", value)
                     }

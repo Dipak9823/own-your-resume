@@ -77,6 +77,26 @@
   outline: none;
 }
 
+.auth-input-container input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.auth-input-container input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.16);
+}
+
+.auth-input-container input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.auth-field-error {
+  margin: 0;
+  color: #a63e32;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .auth-input-container input:focus-visible,
 .auth-form-meta input:focus-visible,
 .auth-form-submit:focus-visible,

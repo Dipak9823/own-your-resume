@@ -76,14 +76,6 @@
   margin-top: 0;
 }
 
-.organisation-details .date-range-field {
-  gap: 4px;
-}
-
-.organisation-details .date-range-block {
-  gap: 2px;
-}
-
 /* ensure placeholders are left-aligned and full width */
 .work-placeholder,
 .organisation-details .work-placeholder {

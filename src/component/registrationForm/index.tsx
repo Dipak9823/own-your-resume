@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { AuthInputField } from "../../common/authInputField";
 import AuthPageFrame from "../authPageFrame";
 import AuthProviderButtons from "../authProviderButtons";
+import { registrationFormSchema } from "../../validation/auth";
+import { useValidatedForm } from "../../validation/useValidatedForm";
 import "./registrationForm.css";
 
 type RegistrationData = {
@@ -18,42 +20,16 @@ interface RegistrationFormProps {
 export const RegistrationForm: React.FC<RegistrationFormProps> = ({
   onSubmit,
 }) => {
-  const [formData, setFormData] = useState({
+  const form = useValidatedForm(registrationFormSchema, {
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
-  const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setFormData((previousData) => ({
-      ...previousData,
-      [name]: value,
-    }));
-  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    setMessage("");
-
-    if (formData.password !== formData.confirmPassword) {
-      setMessage("Those passwords do not match.");
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      await onSubmit(formData);
-    } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Unable to create your account.",
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
+    await form.submit(onSubmit);
   };
 
   return (
@@ -72,7 +48,11 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             inputType="text"
             label="Full name"
             autoComplete="name"
-            handleOnChange={handleChange}
+            value={form.values.name}
+            error={form.getFieldError("name")}
+            disabled={form.isSubmitting}
+            handleOnChange={(event) => form.setFieldValue("name", event.target.value)}
+            handleOnBlur={() => form.validateField("name")}
           />
           <AuthInputField
             inputId="email"
@@ -81,7 +61,11 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             inputType="email"
             label="Email address"
             autoComplete="email"
-            handleOnChange={handleChange}
+            value={form.values.email}
+            error={form.getFieldError("email")}
+            disabled={form.isSubmitting}
+            handleOnChange={(event) => form.setFieldValue("email", event.target.value)}
+            handleOnBlur={() => form.validateField("email")}
           />
           <AuthInputField
             inputId="password"
@@ -90,7 +74,11 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             inputType="password"
             label="Password"
             autoComplete="new-password"
-            handleOnChange={handleChange}
+            value={form.values.password}
+            error={form.getFieldError("password")}
+            disabled={form.isSubmitting}
+            handleOnChange={(event) => form.setFieldValue("password", event.target.value)}
+            handleOnBlur={() => form.validateField("password")}
           />
           <AuthInputField
             inputId="confirmPassword"
@@ -99,15 +87,19 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             inputType="password"
             label="Confirm password"
             autoComplete="new-password"
-            handleOnChange={handleChange}
+            value={form.values.confirmPassword}
+            error={form.getFieldError("confirmPassword")}
+            disabled={form.isSubmitting}
+            handleOnChange={(event) => form.setFieldValue("confirmPassword", event.target.value)}
+            handleOnBlur={() => form.validateField("confirmPassword")}
           />
-          {message && (
+          {form.formError && (
             <p className="auth-form-message" role="alert">
-              {message}
+              {form.formError}
             </p>
           )}
-          <button className="auth-form-submit" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Creating account..." : "Create account"} <span aria-hidden="true">→</span>
+          <button className="auth-form-submit" type="submit" disabled={form.isSubmitting}>
+            {form.isSubmitting ? "Creating account..." : "Create account"} <span aria-hidden="true">→</span>
           </button>
         </form>
         <AuthProviderButtons flow="register" />
