@@ -7,6 +7,7 @@ import Skills from "../../component/skills";
 import Projects from "../../component/projects";
 import Achievement from "../../component/achievements";
 import Languages from "../../component/language";
+import Certifications from "../../component/certifications";
 import ContactDetails from "../../component/contactDetails";
 import HeaderDetails from "../../component/header/headerDetails";
 import { useAppSelector } from "../../store/root";
@@ -21,7 +22,8 @@ type SectionKey =
   | "education"
   | "projects"
   | "achievements"
-  | "languages";
+  | "languages"
+  | "certifications";
 
 type SectionSlice = {
   key: SectionKey;
@@ -57,6 +59,7 @@ const defaultSectionDefinitions: SectionDefinition[] = [
     itemSelector: ".education-detail",
   },
   { key: "projects", selector: ".projects", itemSelector: ".project-item" },
+  { key: "certifications", selector: ".certifications", itemSelector: ".certification-item" },
   {
     key: "achievements",
     selector: ".achievements",
@@ -79,6 +82,7 @@ const getSectionDefinitions = (template: string): SectionDefinition[] => {
       definitions.get("languages")!,
       definitions.get("workExperience")!,
       definitions.get("projects")!,
+      definitions.get("certifications")!,
       definitions.get("achievements")!,
     ];
   }
@@ -94,8 +98,9 @@ const getSectionDefinitions = (template: string): SectionDefinition[] => {
       definitions.get("education")!,
       definitions.get("workExperience")!,
       definitions.get("skills")!,
-      definitions.get("achievements")!,
       definitions.get("projects")!,
+      definitions.get("certifications")!,
+      definitions.get("achievements")!,
       definitions.get("languages")!,
     ];
   }
@@ -390,6 +395,8 @@ const renderSection = (slice: SectionSlice) => {
       return <Achievement {...props} />;
     case "languages":
       return <Languages {...props} />;
+    case "certifications":
+      return <Certifications {...props} />;
     default:
       return null;
   }
@@ -405,6 +412,7 @@ export const BasicTemplate: React.FC<BasicTemplateProps> = ({
   const projects = useAppSelector((state) => state.projects);
   const achievements = useAppSelector((state) => state.achievements);
   const languages = useAppSelector((state) => state.languages);
+  const certifications = useAppSelector((state) => state.certifications);
   const header = useAppSelector((state) => state.header);
   const resumeData = {
     skills,
@@ -413,6 +421,7 @@ export const BasicTemplate: React.FC<BasicTemplateProps> = ({
     projects,
     achievements,
     languages,
+    certifications,
   };
   const paginationKey = JSON.stringify(resumeData);
 
@@ -459,6 +468,7 @@ export const BasicTemplate: React.FC<BasicTemplateProps> = ({
             <Projects />
             <Achievement />
             <Languages />
+            <Certifications />
           </div>
         </div>
       </div>

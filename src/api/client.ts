@@ -77,6 +77,14 @@ export type ResumeContent = {
     organisationName: string;
   }>;
   languages: string[];
+  certifications: Array<{
+    id: string;
+    name: string;
+    issuer: string;
+    issueDate: string;
+    expiryDate: string;
+    credentialUrl: string;
+  }>;
   [section: string]: unknown;
 };
 

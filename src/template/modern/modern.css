@@ -142,6 +142,7 @@
 .resume-template-modern .resume-paper-modern .work-experience,
 .resume-template-modern .resume-paper-modern .education,
 .resume-template-modern .resume-paper-modern .projects,
+.resume-template-modern .resume-paper-modern .certifications,
 .resume-template-modern .resume-paper-modern .achievements,
 .resume-template-modern .resume-paper-modern .skills,
 .resume-template-modern .resume-paper-modern .languages {
@@ -161,7 +162,8 @@
   display: block;
   order: 5;
 }
-.resume-template-modern .resume-paper-modern .achievements { order: 6; }
+.resume-template-modern .resume-paper-modern .certifications { order: 6; }
+.resume-template-modern .resume-paper-modern .achievements { order: 7; }
 
 .resume-template-modern .resume-paper-modern .title,
 .resume-template-modern .resume-paper-modern .task-achievement-title,
@@ -213,7 +215,8 @@
 .resume-template-modern .resume-paper-modern .education-detail,
 .resume-template-modern .resume-paper-modern .organisation-details,
 .resume-template-modern .resume-paper-modern .project-item,
-.resume-template-modern .resume-paper-modern .achievement-item {
+.resume-template-modern .resume-paper-modern .achievement-item,
+.resume-template-modern .resume-paper-modern .certification-item {
   display: grid;
   grid-template-columns: 170px minmax(0, 1fr);
   column-gap: 18px;
@@ -556,6 +559,34 @@
 
 .resume-template-modern .resume-paper-modern .achievement-placeholder.title {
   font-size: 12px !important;
+}
+
+.resume-template-modern .resume-paper-modern .certification-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-template-modern .resume-paper-modern .certification-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resume-template-modern .resume-paper-modern .certification-name {
+  color: var(--modern-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.resume-template-modern .resume-paper-modern .certification-issuer,
+.resume-template-modern .resume-paper-modern .certification-dates,
+.resume-template-modern .resume-paper-modern .certification-link {
+  color: var(--modern-muted);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .resume-template-modern .resume-paper-modern .achievement-placeholder.organisation {

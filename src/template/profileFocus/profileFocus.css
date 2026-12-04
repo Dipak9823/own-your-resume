@@ -340,6 +340,10 @@
 .resume-template-profile-focus
   .resume-paper-sidebar
   .resume-paper-content:not(.resume-paper-continuation)
+  > .certifications,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-content:not(.resume-paper-continuation)
   > .achievements {
   grid-column: 2;
   padding: 0 48px 56px;
@@ -459,6 +463,10 @@
   font-size: 18px;
 }
 
+.resume-template-profile-focus .resume-paper-sidebar .certifications > .title {
+  font-size: 18px;
+}
+
 .resume-template-profile-focus .resume-paper-sidebar .achievements > .title {
   font-size: 18px;
 }
@@ -471,6 +479,20 @@
 
 .resume-template-profile-focus .resume-paper-sidebar .project-placeholder.name {
   font-size: 16px !important;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .certification-name {
+  color: var(--profile-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resume-template-profile-focus .resume-paper-sidebar .certification-issuer,
+.resume-template-profile-focus .resume-paper-sidebar .certification-dates,
+.resume-template-profile-focus .resume-paper-sidebar .certification-link {
+  color: var(--profile-muted);
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .resume-template-profile-focus .resume-paper-sidebar .project-item > * + * {
@@ -569,6 +591,10 @@
   .resume-paper-sidebar
   .resume-paper-continuation
   > .projects,
+.resume-template-profile-focus
+  .resume-paper-sidebar
+  .resume-paper-continuation
+  > .certifications,
 .resume-template-profile-focus
   .resume-paper-sidebar
   .resume-paper-continuation

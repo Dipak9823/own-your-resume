@@ -8,6 +8,7 @@ import projectsReducer from "./project/projectSlice";
 import achievementsReducer from "./achievements/achievementsSlice";
 import languagesReducer from "./language/languageSlice";
 import skillsReducer from "./skills/skillsSlice";
+import certificationsReducer from "./certifications/certificationsSlice";
 
 export const store = configureStore({
   reducer: {
@@ -18,7 +19,8 @@ export const store = configureStore({
     projects: projectsReducer,
     achievements: achievementsReducer,
     languages: languagesReducer,
-    skills: skillsReducer, // <-- wired
+    skills: skillsReducer,
+    certifications: certificationsReducer,
   },
 });
 

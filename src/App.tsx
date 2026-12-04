@@ -7,6 +7,7 @@ import { Registration } from "./pages/registration";
 import Preview from "./pages/preview";
 import Profile from "./pages/profile";
 import { api, ResumeSummary, Template, User } from "./api/client";
+import { createDemoResumeContent } from "./dev/demoResumeContent";
 
 type Route =
   | "/"
@@ -164,7 +165,12 @@ function App() {
     }
     try {
       setApiError(null);
-      const resume = await api.createResume({ templateKey: templateId });
+      const resume = await api.createResume({
+        templateKey: templateId,
+        ...(import.meta.env.DEV
+          ? { content: createDemoResumeContent() }
+          : {}),
+      });
       setActiveResume(resume.id);
       navigate("/own-your-resume", resume.id);
       await loadResumes();

@@ -64,7 +64,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({
                   onChange={(value) =>
                     handleTaskInputChange && handleTaskInputChange(index, value)
                   }
-                  placeholder="Enter a Task"
+                  placeholder="Enter a task"
                   maxLength={maxLength}
                 />
               </div>

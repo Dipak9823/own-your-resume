@@ -1,0 +1,10 @@
+.certifications { width: 100%; }
+.certification-details { display: flex; width: 100%; flex-direction: column; gap: 10px; }
+.certification-item { position: relative; width: 100%; padding: 15px; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); box-sizing: border-box; }
+.certification-item .delete-button { position: absolute; top: 0; right: 0; z-index: 20; opacity: 0; visibility: hidden; transform: translate(50%, -50%); }
+.certification-item:hover .delete-button, .certification-item:focus-within .delete-button { opacity: 1; visibility: visible; }
+.certification-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.certification-name { display: block; }
+.certification-issuer, .certification-dates, .certification-link { display: block; }
+.resume-paper .certification-item { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.resume-paper .certification-fields { display: block; }

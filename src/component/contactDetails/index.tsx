@@ -34,6 +34,22 @@ const ContactDetails = ({
       }),
     );
   };
+  const linkedinValue = contactDetailData.linkedin.trim();
+  let linkedinHref: string | null = null;
+  if (linkedinValue) {
+    try {
+      const url = new URL(
+        /^https?:\/\//i.test(linkedinValue)
+          ? linkedinValue
+          : `https://${linkedinValue}`,
+      );
+      if (url.protocol === "http:" || url.protocol === "https:") {
+        linkedinHref = url.toString();
+      }
+    } catch {
+      linkedinHref = null;
+    }
+  }
 
   return (
     <div className="contact-details">
@@ -76,9 +92,20 @@ const ContactDetails = ({
               validationSchema={resumeFieldSchemas.linkedIn}
             />
           ) : (
-            <span className="resume-contact-value">
-              {contactDetailData.linkedin}
-            </span>
+            linkedinHref ? (
+              <a
+                className="resume-contact-value"
+                href={linkedinHref}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {contactDetailData.linkedin}
+              </a>
+            ) : (
+              <span className="resume-contact-value">
+                {contactDetailData.linkedin}
+              </span>
+            )
           )}
         </div>
       </div>

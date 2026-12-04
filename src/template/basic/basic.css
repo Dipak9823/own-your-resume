@@ -218,7 +218,8 @@
 .resume-paper-ats .description-title,
 .resume-paper-ats .achievement-title,
 .resume-paper-ats .projects-title,
-.resume-paper-ats .skills-title {
+.resume-paper-ats .skills-title,
+.resume-paper-ats .certifications > .title {
   width: 100%;
   margin: 0 0 8px;
   padding: 0 0 3px;
@@ -235,7 +236,8 @@
 .resume-paper-ats .organisation-details,
 .resume-paper-ats .education-detail,
 .resume-paper-ats .project-item,
-.resume-paper-ats .achievement-item {
+.resume-paper-ats .achievement-item,
+.resume-paper-ats .certification-item {
   margin: 0;
   font:
     400 12px/1.2 "Times New Roman",
@@ -246,21 +248,26 @@
 .resume-paper-ats .organisation-details > *,
 .resume-paper-ats .education-detail > *,
 .resume-paper-ats .project-item > *,
-.resume-paper-ats .achievement-item > * {
+.resume-paper-ats .achievement-item > *,
+.resume-paper-ats .certification-item > * {
   margin-top: 2px;
 }
 
 .resume-paper-ats .organisation,
 .resume-paper-ats .institute,
 .resume-paper-ats .project-placeholder.name,
-.resume-paper-ats .achievement-placeholder.title {
+.resume-paper-ats .achievement-placeholder.title,
+.resume-paper-ats .certification-name {
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 
 .resume-paper-ats .position,
 .resume-paper-ats .program,
-.resume-paper-ats .achievement-placeholder.organisation {
+.resume-paper-ats .achievement-placeholder.organisation,
+.resume-paper-ats .certification-issuer,
+.resume-paper-ats .certification-dates,
+.resume-paper-ats .certification-link {
   font-size: 12px !important;
   font-weight: 400 !important;
 }
@@ -425,6 +432,7 @@
 
 .resume-paper-sidebar .resume-paper-continuation > .work-experience,
 .resume-paper-sidebar .resume-paper-continuation > .projects,
+.resume-paper-sidebar .resume-paper-continuation > .certifications,
 .resume-paper-sidebar .resume-paper-continuation > .achievements {
   grid-column: 1 / -1;
 }
@@ -528,11 +536,16 @@
 .resume-paper .organisation-details,
 .resume-paper .education-detail,
 .resume-paper .project-item,
-.resume-paper .achievement-item {
+.resume-paper .achievement-item,
+.resume-paper .certification-item {
   padding: 0;
   border: 0;
   box-shadow: none;
   background: transparent;
+}
+
+.resume-paper .certification-item {
+  text-align: left;
 }
 
 @media (max-width: 600px) {
