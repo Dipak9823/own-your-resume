@@ -108,6 +108,38 @@ function App() {
     let active = true;
     const initialRoute = getRoute();
     const initialize = async () => {
+      const oauthCode = new URLSearchParams(
+        window.location.hash.slice(1),
+      ).get("oauth_code");
+      if (oauthCode) {
+        console.info("[OAuth] Callback received an exchange code");
+        try {
+          const currentUser = await api.exchangeOAuthCode(oauthCode);
+          console.info("[OAuth] Code exchange succeeded");
+          window.history.replaceState({}, "", "/");
+          const [templateResult, allResumes] = await Promise.all([
+            api.listTemplates(),
+            loadAllResumes(),
+          ]);
+          if (!active) return;
+          setTemplates(templateResult);
+          setUser(currentUser);
+          setResumes(allResumes);
+        } catch (error) {
+          console.error("[OAuth] Callback completion failed", {
+            error: error instanceof Error ? error.message : "Unknown error",
+          });
+          if (active) {
+            setApiError(errorMessage(error));
+            setRoute("/login");
+            window.history.replaceState({}, "", "/login?oauth_error=provider");
+          }
+        } finally {
+          if (active) setIsReady(true);
+        }
+        return;
+      }
+
       if (initialRoute === "/login" || initialRoute === "/registration") {
         setIsReady(true);
         return;

@@ -144,6 +144,7 @@ export class ApiError extends Error {
 
 let accessToken: string | null = null;
 let refreshRequest: Promise<boolean> | null = null;
+let oauthExchangeRequest: { code: string; promise: Promise<User> } | null = null;
 
 function setAccessToken(token: string | null) {
   accessToken = token;
@@ -258,6 +259,42 @@ export const api = {
     );
     setAccessToken(data.accessToken);
     return data.user;
+  },
+
+  async exchangeOAuthCode(code: string) {
+    if (oauthExchangeRequest?.code === code) {
+      console.info("[OAuth] Reusing in-flight code exchange");
+      return oauthExchangeRequest.promise;
+    }
+
+    console.info("[OAuth] Sending code exchange request");
+    const promise = request<{ user: User; accessToken: string }>(
+      "/auth/oauth/exchange",
+      { method: "POST", body: jsonBody({ code }) },
+    )
+      .then((data) => {
+        setAccessToken(data.accessToken);
+        return data.user;
+      })
+      .catch((error: unknown) => {
+        console.error("[OAuth] Code exchange request failed", {
+          error: error instanceof ApiError
+            ? {
+                status: error.status,
+                code: error.code,
+                message: error.message,
+              }
+            : error instanceof Error
+              ? error.message
+              : "Unknown error",
+        });
+        if (oauthExchangeRequest?.code === code) {
+          oauthExchangeRequest = null;
+        }
+        throw error;
+      });
+    oauthExchangeRequest = { code, promise };
+    return promise;
   },
 
   async logout() {

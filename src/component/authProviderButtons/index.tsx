@@ -25,21 +25,40 @@ const providers: ProviderOption[] = [
 const AuthProviderButtons: React.FC<{ flow: AuthFlow }> = ({ flow }) => {
   const [message, setMessage] = useState("");
 
-  const startOAuth = (provider: Provider) => {
-    const authApiUrl = import.meta.env.VITE_AUTH_API_URL;
-    if (!authApiUrl) {
-      setMessage(
-        "Social sign-in is not connected yet. Configure VITE_AUTH_API_URL to enable it.",
-      );
-      return;
+  React.useEffect(() => {
+    const url = new URL(window.location.href);
+    const error = url.searchParams.get("oauth_error");
+    const messages: Record<string, string> = {
+      account_not_found: "Provider sign-in could not create your account. Update and restart the backend, then try again.",
+      email_conflict: "That email already belongs to an account. Sign in with that account first.",
+      cancelled: "Sign-in was cancelled.",
+      invalid_state: "The sign-in request expired. Please try again.",
+      provider_unconfigured: "This provider is not configured on the backend yet.",
+      provider: "The provider could not complete sign-in. Please try again.",
+    };
+    if (error) {
+      setMessage(messages[error] ?? "Sign-in could not be completed. Please try again.");
+      url.searchParams.delete("oauth_error");
+      window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
     }
+  }, []);
 
+  const startOAuth = (provider: Provider) => {
+    const apiUrl =
+      import.meta.env.VITE_API_URL ?? "http://localhost:4000/api/v1";
+    const authApiUrl =
+      import.meta.env.VITE_AUTH_API_URL ?? `${apiUrl.replace(/\/$/, "")}/auth`;
     try {
       const baseUrl = authApiUrl.endsWith("/") ? authApiUrl : `${authApiUrl}/`;
       const startUrl = new URL(`oauth/${provider}/start`, baseUrl);
       startUrl.searchParams.set("flow", flow);
+      console.info("[OAuth] Starting provider redirect", { provider, flow });
       window.location.assign(startUrl.toString());
-    } catch {
+    } catch (error) {
+      console.error("[OAuth] Could not build provider redirect URL", {
+        provider,
+        error: error instanceof Error ? error.message : "Unknown error",
+      });
       setMessage("The configured authentication service URL is invalid.");
     }
   };

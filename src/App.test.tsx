@@ -58,6 +58,69 @@ test("does not refresh the session when opening the login page", async () => {
   expect(globalThis.fetch).not.toHaveBeenCalled();
 });
 
+test("exchanges an OAuth callback code and removes it from the browser URL", async () => {
+  window.localStorage.clear();
+  window.history.replaceState({}, "", "/#oauth_code=one-time-oauth-code-12345678901234567890");
+  const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith("/auth/oauth/exchange")) {
+      expect(JSON.parse(String(init?.body))).toEqual({
+        code: "one-time-oauth-code-12345678901234567890",
+      });
+      return response({
+        success: true,
+        data: {
+          user: {
+            id: "oauth-user-id",
+            firstName: "Ada",
+            lastName: "Lovelace",
+            email: "ada@example.com",
+            profileImage: null,
+            emailVerified: true,
+          },
+          accessToken: "oauth-access-token",
+        },
+      });
+    }
+    if (url.endsWith("/templates")) {
+      return response({ success: true, data: { templates: [] } });
+    }
+    if (url.endsWith("/resumes")) {
+      return response({
+        success: true,
+        data: {
+          resumes: [],
+          pagination: { total: 0, page: 1, limit: 20, totalPages: 0 },
+        },
+      });
+    }
+    throw new Error(`Unexpected API request: ${url}`);
+  });
+  vi.stubGlobal("fetch", fetchMock);
+
+  render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  );
+
+  expect(
+    await screen.findByRole("heading", {
+      name: /choose a template that feels like you/i,
+    }),
+  ).toBeInTheDocument();
+  expect(window.location.hash).toBe("");
+  expect(fetchMock).toHaveBeenCalledWith(
+    expect.stringContaining("/auth/oauth/exchange"),
+    expect.objectContaining({ credentials: "include" }),
+  );
+  expect(
+    fetchMock.mock.calls.filter(([input]) =>
+      String(input).endsWith("/auth/oauth/exchange"),
+    ),
+  ).toHaveLength(1);
+});
+
 test("loads templates after login and displays them on the dashboard", async () => {
   window.history.replaceState({}, "", "/login");
   vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL, init?: RequestInit) => {

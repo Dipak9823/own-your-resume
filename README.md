@@ -13,13 +13,15 @@ automated tests.
 
 ## OAuth setup
 
-Set `VITE_AUTH_API_URL` to the base URL of an authentication server. The
-provider buttons redirect to `GET /oauth/{provider}/start?flow=login|register`,
-where provider is `google`, `linkedin`, or `facebook`. The server must handle
-provider app credentials, callbacks, authorization-code exchange, and returning
-an authenticated session. Keep provider secrets on the server, never in this
-React app. Values prefixed with `VITE_` are embedded in the public frontend
-bundle and must never contain secrets.
+Set `VITE_AUTH_API_URL` to the backend auth base URL; the local value in
+`.env.example` is `http://localhost:4000/api/v1/auth`. The provider buttons
+redirect to `GET /oauth/{provider}/start?flow=login|register`, where provider
+is `google`, `linkedin`, or `facebook`. The backend handles provider callbacks,
+authorization-code exchange, and returns a one-time login code to this app.
+See the backend README for provider application credentials and redirect URI
+setup. Keep provider secrets on the server, never in this React app. Values
+prefixed with `VITE_` are embedded in the public frontend bundle and must never
+contain secrets.
 
 ## Resume API setup
 
