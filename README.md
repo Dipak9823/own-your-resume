@@ -3,6 +3,9 @@
 The frontend uses Vite for development and production builds, and Vitest for
 automated tests.
 
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for Cloudflare Pages setup, required
+production environment variables, verification, and rollback instructions.
+
 ## Available scripts
 
 - `npm start` starts the Vite development server at

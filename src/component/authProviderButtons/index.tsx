@@ -5,6 +5,7 @@ import {
   faGoogle,
   faLinkedin,
 } from "@fortawesome/free-brands-svg-icons";
+import { API_BASE_URL } from "../../api/client";
 import "./authProviderButtons.css";
 
 type Provider = "google" | "linkedin" | "facebook";
@@ -44,12 +45,11 @@ const AuthProviderButtons: React.FC<{ flow: AuthFlow }> = ({ flow }) => {
   }, []);
 
   const startOAuth = (provider: Provider) => {
-    const apiUrl =
-      import.meta.env.VITE_API_URL ?? "http://localhost:4000/api/v1";
-    const authApiUrl =
-      import.meta.env.VITE_AUTH_API_URL ?? `${apiUrl.replace(/\/$/, "")}/auth`;
     try {
-      const baseUrl = authApiUrl.endsWith("/") ? authApiUrl : `${authApiUrl}/`;
+      if (!API_BASE_URL) {
+        throw new Error("VITE_API_BASE_URL is required");
+      }
+      const baseUrl = `${API_BASE_URL.replace(/\/$/, "")}/auth/`;
       const startUrl = new URL(`oauth/${provider}/start`, baseUrl);
       startUrl.searchParams.set("flow", flow);
       console.info("[OAuth] Starting provider redirect", { provider, flow });

@@ -1,5 +1,10 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL ?? "http://localhost:4000/api/v1";
+const configuredApiBaseUrl =
+  import.meta.env.VITE_API_BASE_URL ??
+  import.meta.env.VITE_API_URL;
+export const API_BASE_URL = (
+  configuredApiBaseUrl ??
+  (import.meta.env.DEV ? "http://localhost:4000/api/v1" : "")
+).replace(/\/+$/, "");
 
 export type User = {
   id: string;
