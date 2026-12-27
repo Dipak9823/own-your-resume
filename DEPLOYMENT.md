@@ -43,15 +43,12 @@ fallback for compatibility, but new builds should use `VITE_API_BASE_URL`.
 
 ## SPA fallback and assets
 
-`public/_redirects` contains the Cloudflare Pages SPA fallback:
-
-```text
-/* /index.html 200
-```
-
-It allows direct visits/reloads on existing paths such as `/login` and
-`/registration` without adding a routing dependency. Vite copies this file to
-the root of `dist`. Static assets are built relative to the site root.
+The app handles its routes in the existing React entry point and does not use
+React Router. No `_redirects` rule is needed: Cloudflare Pages automatically
+serves the SPA entry point for paths that do not match a static file when the
+deployment has no top-level `404.html`. Keep a top-level `404.html` out of the
+published `dist` directory unless you intentionally want to disable that
+fallback. Static assets are built relative to the site root.
 
 ## Automatic deployments, verification, and rollback
 
@@ -89,8 +86,8 @@ health endpoint before diagnosing the UI.
   HttpOnly/Secure cookies and credentialed CORS. A custom frontend and API
   hostname under the same registrable domain is recommended to reduce
   third-party-cookie restrictions.
-- **A path returns 404 on reload:** Verify `public/_redirects` is included at
-  `dist/_redirects` and redeploy.
+- **A path returns 404 on reload:** Verify the deployment has no top-level
+  `404.html`, then redeploy the `dist` output.
 - **OAuth callback error:** The provider's authorized redirect URI must point
   to the deployed Render API callback, not the Pages URL. Keep OAuth client
   secrets only in Render environment variables.
