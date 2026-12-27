@@ -27,7 +27,7 @@ import { setSkills } from "../../store/skills/skillsSlice";
 import { setCertifications } from "../../store/certifications/certificationsSlice";
 import { createEntryId } from "../../store/createEntryId";
 import { normalizeProjectDateRange } from "../../component/projects/projectDateRange";
-import { createDemoResumeContent } from "../../dev/demoResumeContent";
+import { isLegacyDemoResume } from "./legacyDemoContent";
 
 type EditorProps = {
   resumeId: string;
@@ -64,70 +64,6 @@ const emptyContent = (): ResumeContent => ({
   languages: [],
   certifications: [],
 });
-
-const hasResumeData = (content: ResumeContent) => {
-  const hasText = (values: Array<string | string[] | undefined>) =>
-    values.some((value) =>
-      Array.isArray(value)
-        ? value.some((entry) => entry.trim().length > 0)
-        : Boolean(value?.trim()),
-    );
-
-  return (
-    hasText([
-      content.header?.name,
-      content.header?.professionalTitle,
-      content.header?.pitch,
-      content.contactDetails?.email,
-      content.contactDetails?.linkedin,
-      content.contactDetails?.mobileNo,
-      content.skills ?? [],
-      content.languages ?? [],
-      ...(content.workExperience ?? []).flatMap((entry) => [
-        entry.organisation,
-        entry.position,
-        entry.description,
-        entry.startMonth,
-        entry.startYear,
-        entry.endMonth,
-        entry.endYear,
-        entry.city,
-        entry.country,
-        entry.tasks,
-      ]),
-      ...(content.education ?? []).flatMap((entry) => [
-        entry.studyProgram,
-        entry.institute,
-        entry.startMonth,
-        entry.startYear,
-        entry.endMonth,
-        entry.endYear,
-        entry.city,
-        entry.course,
-        entry.grade,
-      ]),
-      ...(content.projects ?? []).flatMap((entry) => [
-        entry.name,
-        "startMonth" in entry ? entry.startMonth : entry.startEndDate,
-        "startMonth" in entry ? entry.startYear : "",
-        "startMonth" in entry ? entry.endMonth : "",
-        "startMonth" in entry ? entry.endYear : "",
-        entry.description,
-      ]),
-      ...(content.achievements ?? []).flatMap((entry) => [
-        entry.title,
-        entry.organisationName,
-      ]),
-      ...(content.certifications ?? []).flatMap((entry) => [
-        entry.name,
-        entry.issuer,
-        entry.issueDate,
-        entry.expiryDate,
-        entry.credentialUrl,
-      ]),
-    ])
-  );
-};
 
 function ResumeEditorPage({
   resumeId,
@@ -207,10 +143,9 @@ function ResumeEditorPage({
           credentialUrl: entry.credentialUrl ?? "",
         }));
         const normalizedContent = { ...content, projects };
-        const initialContent =
-          import.meta.env.DEV && !hasResumeData(normalizedContent)
-            ? createDemoResumeContent()
-            : normalizedContent;
+        const initialContent = isLegacyDemoResume(normalizedContent)
+          ? emptyContent()
+          : normalizedContent;
         const initialProjects = (initialContent.projects ?? []).map((entry) => {
           const dateRange = normalizeProjectDateRange(entry);
           return {

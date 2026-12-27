@@ -307,12 +307,7 @@ test("opens a new resume in the editor when a template is selected", async () =>
       });
     }
     if (url.endsWith("/resumes") && init?.method === "POST") {
-      expect(JSON.parse(String(init.body))).toEqual(
-        expect.objectContaining({
-          templateKey: "ats",
-          content: expect.any(Object),
-        }),
-      );
+      expect(JSON.parse(String(init.body))).toEqual({ templateKey: "ats" });
       return response({
         success: true,
         data: {
@@ -372,6 +367,7 @@ test("opens a new resume in the editor when a template is selected", async () =>
   expect(
     await screen.findByRole("heading", { name: "Build your resume" }),
   ).toBeInTheDocument();
+  expect(await screen.findByRole("textbox", { name: "Name" })).toHaveTextContent("");
   expect(window.location.pathname).toBe("/own-your-resume/new-resume-id");
 });
 
